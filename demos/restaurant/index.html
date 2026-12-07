@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonna Lucia Trattoria | Woodbridge, Ontario</title>
+<meta name="description" content="Family-run Italian trattoria in Woodbridge. Handmade pasta, wood-fired pizza and Nonna's Sunday sauce. Demo website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --basil:#1d3a2a; --basil-2:#16301f; --tomato:#c4352b; --tomato-d:#a62a21;
+  --paper:#fbf8f1; --linen:#efe9da; --ink:#1a1f1b; --muted:#566057; --gold:#d9a441;
+  --serif:'Young Serif',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:16px}
+.lede{color:var(--muted);max-width:56ch}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:600;transition:background .2s,color .2s}
+.btn-red{background:var(--tomato);color:#fff}.btn-red:hover{background:var(--tomato-d)}
+.btn-line{border-color:#fff;color:#fff}.btn-line:hover{background:#fff;color:var(--basil)}
+section{padding:96px 0}
+
+/* demo ribbon */
+.demo-badge{position:fixed;right:0;bottom:18px;z-index:99;background:#111;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:9px 14px;border-radius:10px 0 0 10px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.demo-badge:hover{background:#000;text-decoration:underline}
+
+/* nav */
+header.top{position:absolute;inset:0 0 auto 0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;color:#fff}
+.logo{font-family:var(--serif);font-size:1.35rem;text-decoration:none}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{text-decoration:none;font-weight:500;font-size:.95rem}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
+.nav .tel{font-weight:700;text-decoration:none}
+
+/* hero: tablecloth */
+.hero{position:relative;background:var(--basil);color:#fff;padding:150px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 36px,transparent 36px 72px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 36px,transparent 36px 72px);
+  mask-image:linear-gradient(100deg,transparent 35%,#000 100%);-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.4rem);letter-spacing:-.01em}
+.hero p{font-size:1.2rem;max-width:44ch;margin:22px 0 32px;color:#dfe8de}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero small{display:block;margin-top:26px;color:#b8c8b9}
+.plate{width:100%;max-width:440px;margin-left:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+
+/* menu */
+#menu{background:var(--paper)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 36px}
+.tab{padding:10px 22px;border-radius:999px;border:2px solid var(--basil);background:transparent;color:var(--basil);font:600 1rem var(--sans);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--basil);color:#fff}
+.panel[hidden]{display:none}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px}
+.dish{padding:16px 0;border-bottom:1px dashed #c9c2ad}
+.dish div{display:flex;align-items:baseline;gap:10px}
+.dish h3{font-size:1.2rem;font-family:var(--serif)}
+.dish .dots{flex:1}
+.dish .price{font-weight:700;color:var(--tomato);white-space:nowrap}
+.dish p{color:var(--muted);font-size:.95rem;margin-top:4px}
+.note{margin-top:28px;font-size:.9rem;color:var(--muted)}
+
+/* story */
+#story{background:var(--linen)}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.card-art{aspect-ratio:4/5;border-radius:200px 200px 16px 16px;background:var(--tomato);position:relative;overflow:hidden;display:grid;place-items:center;color:#fff}
+.card-art::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 28px,transparent 28px 56px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 28px,transparent 28px 56px)}
+.card-art div{position:relative;background:var(--paper);color:var(--ink);padding:22px 26px;border-radius:12px;text-align:center;max-width:78%}
+.card-art strong{font-family:var(--serif);font-size:1.5rem;font-weight:400;display:block}
+.story p{margin-bottom:16px;max-width:58ch}
+.facts{display:flex;gap:36px;margin-top:28px;flex-wrap:wrap}
+.facts b{display:block;font:400 2rem var(--serif);color:var(--tomato)}
+.facts span{font-size:.9rem;color:var(--muted)}
+
+/* visit */
+#visit{background:var(--basil-2);color:#fff}
+#visit .lede{color:#c3d1c4}
+.visit{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;margin-top:36px}
+.hours{list-style:none;margin:18px 0 26px}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+address{font-style:normal;line-height:1.7}
+address a{font-weight:700}
+.map{min-height:340px;border-radius:16px;position:relative;overflow:hidden;background:#e7e0cc;
+  background-image:linear-gradient(115deg,transparent 46%,#fff 46% 49%,transparent 49%),linear-gradient(20deg,transparent 58%,#fff 58% 60.5%,transparent 60.5%),linear-gradient(90deg,transparent 22%,#f4efe0 22% 25%,transparent 25%),
+   repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 48px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 48px)}
+.map::after{content:"";position:absolute;left:8%;top:62%;width:40%;height:26%;background:#bcd6b0;border-radius:40% 60% 50% 50%;opacity:.8}
+.pin{position:absolute;left:52%;top:42%;transform:translate(-50%,-100%);text-align:center;z-index:1}
+.pin span{display:block;background:var(--tomato);color:#fff;padding:8px 14px;border-radius:10px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.pin svg{display:block;margin:-2px auto 0}
+.map small{position:absolute;left:14px;bottom:10px;color:#6b6652;font-size:.75rem;z-index:1}
+
+/* reviews */
+#reviews{background:var(--paper)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
+.review{background:#fff;border:1px solid #e3dcc7;border-radius:6px 28px 6px 28px;padding:28px}
+.stars{color:var(--gold);letter-spacing:3px;font-size:1.1rem}
+.review p{margin:12px 0 18px}
+.review cite{font-style:normal;font-weight:700}
+.review cite span{font-weight:400;color:var(--muted)}
+
+/* reserve */
+#reserve{background:var(--tomato);color:#fff;position:relative}
+.reserve{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+#reserve .lede{color:#ffe6e1}
+form{background:var(--paper);color:var(--ink);padding:32px;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border:1.5px solid #bfb8a2;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-color:var(--basil)}
+.full{grid-column:1/-1}
+form .btn{background:var(--basil);color:#fff}form .btn:hover{background:var(--basil-2)}
+.thanks{grid-column:1/-1;background:#e3f0e0;border:1.5px solid var(--basil);color:var(--basil-2);padding:16px 18px;border-radius:10px;font-weight:600}
+.thanks[hidden]{display:none}
+
+footer{background:#10241a;color:#b9c8bb;padding:48px 0 90px;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo{color:#fff;display:block;margin-bottom:6px}
+footer a{color:#fff}
+
+@media (max-width:860px){
+  section{padding:68px 0}
+  .nav ul{display:none}
+  .hero{padding-top:110px}
+  .hero .wrap,.story,.visit,.reserve{grid-template-columns:1fr}
+  .plate{margin:0 auto;max-width:300px}
+  .dishes{grid-template-columns:1fr}
+  .reviews{grid-template-columns:1fr}
+  .card-art{max-width:340px;margin:0 auto}
+  form{grid-template-columns:1fr;padding:22px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .plate{animation:spin 1.4s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes spin{from{transform:rotate(-40deg) scale(.85);opacity:0}to{transform:none;opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="demo-badge" href="https://sites.amak.ca" target="_top">Demo site by amak.ca — sites.amak.ca</a>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Nonna Lucia</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#menu">Menu</a></li><li><a href="#story">Our story</a></li><li><a href="#visit">Hours</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#reserve">Reserve</a></li>
+    </ul></nav>
+    <a class="tel" href="tel:+19055550142">905-555-0142</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:90px">
+  <div class="wrap">
+    <div>
+      <h1>Sunday sauce, every day of the week.</h1>
+      <p>Handmade pasta, wood-fired pizza and the recipes Nonna Lucia brought from Calabria to Woodbridge in 1974.</p>
+      <div class="cta">
+        <a class="btn btn-red" href="#reserve">Reserve a table</a>
+        <a class="btn btn-line" href="tel:+19055550142">Call 905-555-0142</a>
+      </div>
+      <small>Family-run since 1989 at 48 Piazza Lane, Woodbridge</small>
+    </div>
+    <svg class="plate" viewBox="0 0 400 400" role="img" aria-label="Illustration of a pizza with basil and tomato">
+      <circle cx="200" cy="200" r="190" fill="#fbf8f1"/>
+      <circle cx="200" cy="200" r="168" fill="#e2b46a"/>
+      <circle cx="200" cy="200" r="144" fill="#c4352b"/>
+      <circle cx="200" cy="200" r="138" fill="#e9c47c" opacity=".0"/>
+      <g fill="#fbf3dd">
+        <ellipse cx="150" cy="150" rx="38" ry="30"/><ellipse cx="248" cy="140" rx="34" ry="28"/>
+        <ellipse cx="270" cy="236" rx="36" ry="30"/><ellipse cx="170" cy="258" rx="40" ry="30"/>
+        <ellipse cx="205" cy="200" rx="26" ry="22"/>
+      </g>
+      <g fill="#2f6b3a">
+        <path d="M150 140q14-22 30 0q-14 18-30 0z"/><path d="M240 128q14-20 28 2q-14 16-28-2z"/>
+        <path d="M262 226q14-20 30 0q-14 18-30 0z"/><path d="M158 250q14-22 30 0q-14 18-30 0z"/>
+      </g>
+      <g stroke="#a62a21" stroke-width="3" opacity=".5"><path d="M200 56v288M56 200h288"/></g>
+    </svg>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>The menu</h2>
+    <p class="lede">Pasta is rolled each morning. Pizza comes out of the oak-fired oven at 450°C. Prices are in CAD.</p>
+    <div class="tabs" role="tablist" aria-label="Menu sections">
+      <button class="tab" role="tab" id="t-ant" aria-controls="p-ant" aria-selected="true">Antipasti</button>
+      <button class="tab" role="tab" id="t-pas" aria-controls="p-pas" aria-selected="false" tabindex="-1">Pasta</button>
+      <button class="tab" role="tab" id="t-piz" aria-controls="p-piz" aria-selected="false" tabindex="-1">Pizza</button>
+      <button class="tab" role="tab" id="t-dol" aria-controls="p-dol" aria-selected="false" tabindex="-1">Dolci</button>
+    </div>
+
+    <div class="panel dishes" role="tabpanel" id="p-ant" aria-labelledby="t-ant">
+      <div class="dish"><div><h3>Burrata e pomodori</h3><span class="dots"></span><span class="price">$17</span></div><p>Creamy burrata, heirloom tomatoes, basil oil, grilled bread.</p></div>
+      <div class="dish"><div><h3>Calamari fritti</h3><span class="dots"></span><span class="price">$16</span></div><p>Lightly floured, lemon, spicy marinara.</p></div>
+      <div class="dish"><div><h3>Arancini della nonna</h3><span class="dots"></span><span class="price">$14</span></div><p>Saffron rice, mozzarella, peas, tomato sugo.</p></div>
+      <div class="dish"><div><h3>Polpette al sugo</h3><span class="dots"></span><span class="price">$15</span></div><p>Three veal and pork meatballs in Sunday sauce.</p></div>
+      <div class="dish"><div><h3>Insalata di rucola</h3><span class="dots"></span><span class="price">$13</span></div><p>Arugula, shaved Grana, lemon, toasted pine nuts.</p></div>
+      <div class="dish"><div><h3>Tagliere misto</h3><span class="dots"></span><span class="price">$26</span></div><p>Cured meats, cheeses, olives, giardiniera for two.</p></div>
+    </div>
+    <div class="panel dishes" role="tabpanel" id="p-pas" aria-labelledby="t-pas" hidden>
+      <div class="dish"><div><h3>Tagliatelle al ragù</h3><span class="dots"></span><span class="price">$24</span></div><p>Slow-cooked beef and pork ragù, hand-cut egg pasta.</p></div>
+      <div class="dish"><div><h3>Spaghetti alle vongole</h3><span class="dots"></span><span class="price">$29</span></div><p>Littleneck clams, white wine, garlic, parsley.</p></div>
+      <div class="dish"><div><h3>Gnocchi al pomodoro</h3><span class="dots"></span><span class="price">$22</span></div><p>Potato gnocchi, San Marzano tomato, fresh basil.</p></div>
+      <div class="dish"><div><h3>Lasagna della domenica</h3><span class="dots"></span><span class="price">$25</span></div><p>Eight layers, béchamel, ragù, baked until golden.</p></div>
+      <div class="dish"><div><h3>Rigatoni alla norma</h3><span class="dots"></span><span class="price">$21</span></div><p>Eggplant, tomato, ricotta salata. Vegetarian.</p></div>
+      <div class="dish"><div><h3>Cacio e pepe</h3><span class="dots"></span><span class="price">$22</span></div><p>Tonnarelli, pecorino, cracked black pepper.</p></div>
+    </div>
+    <div class="panel dishes" role="tabpanel" id="p-piz" aria-labelledby="t-piz" hidden>
+      <div class="dish"><div><h3>Margherita</h3><span class="dots"></span><span class="price">$19</span></div><p>Tomato, fior di latte, basil, olive oil.</p></div>
+      <div class="dish"><div><h3>Diavola</h3><span class="dots"></span><span class="price">$22</span></div><p>Spicy salami, chilies, mozzarella, honey drizzle.</p></div>
+      <div class="dish"><div><h3>Funghi e tartufo</h3><span class="dots"></span><span class="price">$24</span></div><p>Roasted mushrooms, truffle cream, thyme.</p></div>
+      <div class="dish"><div><h3>Prosciutto e rucola</h3><span class="dots"></span><span class="price">$23</span></div><p>Prosciutto, arugula, shaved Grana, cherry tomatoes.</p></div>
+      <div class="dish"><div><h3>Quattro formaggi</h3><span class="dots"></span><span class="price">$22</span></div><p>Mozzarella, gorgonzola, fontina, pecorino.</p></div>
+      <div class="dish"><div><h3>Calabrese</h3><span class="dots"></span><span class="price">$23</span></div><p>Nduja, roasted peppers, red onion, oregano.</p></div>
+    </div>
+    <div class="panel dishes" role="tabpanel" id="p-dol" aria-labelledby="t-dol" hidden>
+      <div class="dish"><div><h3>Tiramisù</h3><span class="dots"></span><span class="price">$11</span></div><p>Espresso-soaked savoiardi, mascarpone, cocoa.</p></div>
+      <div class="dish"><div><h3>Cannoli siciliani</h3><span class="dots"></span><span class="price">$10</span></div><p>Two shells filled to order with sweet ricotta.</p></div>
+      <div class="dish"><div><h3>Panna cotta</h3><span class="dots"></span><span class="price">$10</span></div><p>Vanilla cream, wild berry compote.</p></div>
+      <div class="dish"><div><h3>Affogato</h3><span class="dots"></span><span class="price">$9</span></div><p>Vanilla gelato drowned in hot espresso.</p></div>
+    </div>
+    <p class="note">Please tell us about allergies before you order. Gluten-free pasta is available for $3.</p>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap story">
+    <div class="card-art" aria-hidden="true"><div><strong>Since 1989</strong>Three generations at one stove</div></div>
+    <div>
+      <h2>Nonna Lucia still checks the sauce.</h2>
+      <p>Lucia Ferraro arrived in Woodbridge in 1974 with a rolling pin, a pot, and her mother's recipe cards. She cooked for neighbours for fifteen years before her family talked her into opening a room of her own.</p>
+      <p>Today her daughter Maria runs the kitchen and her grandson Marco runs the oven. The tomatoes are canned in August by the whole family, and the pasta is still rolled by hand before lunch.</p>
+      <div class="facts">
+        <div><b>35</b><span>years on Piazza Lane</span></div>
+        <div><b>3</b><span>generations in the kitchen</span></div>
+        <div><b>400</b><span>jars of tomatoes each summer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <h2>Come hungry</h2>
+    <p class="lede">Free parking behind the building. Walk-ins are welcome, and weekends fill up fast, so reserve if you can.</p>
+    <div class="visit">
+      <div>
+        <h3>Hours</h3>
+        <ul class="hours">
+          <li><span>Tuesday to Thursday</span><span>11:30 am to 9:00 pm</span></li>
+          <li><span>Friday and Saturday</span><span>11:30 am to 10:30 pm</span></li>
+          <li><span>Sunday</span><span>12:00 pm to 8:30 pm</span></li>
+          <li><span>Monday</span><span>Closed</span></li>
+        </ul>
+        <address>Nonna Lucia Trattoria<br>48 Piazza Lane<br>Woodbridge, ON L4L 0A0<br><a href="tel:+19055550142">905-555-0142</a><br><a href="mailto:ciao@example.com">ciao@example.com</a></address>
+      </div>
+      <div class="map" role="img" aria-label="Stylized map placeholder showing the restaurant location">
+        <div class="pin"><span>Nonna Lucia</span><svg width="24" height="14" viewBox="0 0 24 14"><path d="M0 0h24L12 14z" fill="#c4352b"/></svg></div>
+        <small>Map placeholder. A live map goes here.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2>What our guests say</h2>
+    <p class="lede">Sample reviews written for this demo.</p>
+    <div class="reviews">
+      <figure class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>The tagliatelle tastes like someone's grandmother made it, because someone's grandmother did. We drive in from Kleinburg for it.</p><cite>Daniela <span>on a Friday visit</span></cite></figure>
+      <figure class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>Booked a table for 12 for my dad's birthday. They sorted a big table, a candle on the tiramisù, and no fuss at all.</p><cite>Anthony <span>family dinner</span></cite></figure>
+      <figure class="review"><div class="stars" aria-label="4 out of 5 stars">★★★★☆</div><p>The pizza crust is chewy and blistered the way it should be. Busy on Saturdays, but the staff keep things moving.</p><cite>Priya <span>weekend lunch</span></cite></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="wrap reserve">
+    <div>
+      <h2>Reserve a table</h2>
+      <p class="lede">Tell us when you're coming and we'll set a place. For parties over 10, call us at 905-555-0142.</p>
+    </div>
+    <form id="resForm">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Date<input name="date" type="date" required></label>
+      <label>Time<select name="time"><option>5:00 pm</option><option>5:30 pm</option><option>6:00 pm</option><option selected>6:30 pm</option><option>7:00 pm</option><option>7:30 pm</option><option>8:00 pm</option></select></label>
+      <label>Guests<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+      <label>Seating<select name="seat"><option>Dining room</option><option>Patio</option><option>No preference</option></select></label>
+      <label class="full">Notes<textarea name="notes" rows="3" placeholder="Allergies, birthdays, high chairs"></textarea></label>
+      <button class="btn full" type="submit">Request reservation</button>
+      <div class="thanks" id="thanks" role="status" hidden>Thanks — this is a demo. No reservation was sent, but on your own site this form would reach your inbox.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top">Nonna Lucia Trattoria</a>48 Piazza Lane, Woodbridge, ON<br>905-555-0142 &middot; ciao@example.com</div>
+    <div>Fictional business created for a website demo.<br>Website design by <a href="https://sites.amak.ca" target="_top">amak.ca</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function pick(t){
+    tabs.forEach(function(x){
+      var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;
+    });t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight')pick(tabs[(i+1)%tabs.length]);
+      if(e.key==='ArrowLeft')pick(tabs[(i+tabs.length-1)%tabs.length]);
+    });
+  });
+  var f=document.getElementById('resForm'),th=document.getElementById('thanks');
+  var d=f.querySelector('[name=date]');d.min=new Date().toISOString().slice(0,10);
+  f.addEventListener('submit',function(e){e.preventDefault();th.hidden=false;th.scrollIntoView({block:'nearest'});f.reset();});
+})();
+</script>
+</body>
+</html>
