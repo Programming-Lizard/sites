@@ -139,6 +139,58 @@ h2 em { font-style: italic; color: var(--muted); }
 .price-foot { margin-top: 28px; display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 15px; }
 .price-foot b { color: var(--fg); font-weight: 500; }
 
+
+/* Quote builder */
+.qb { margin-top: 72px; display: grid; grid-template-columns: 1.35fr .9fr; gap: 28px; align-items: start; }
+.qb-panel { border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); padding: 32px; }
+.qb-panel h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; margin: 0 0 6px; line-height: 1.1; }
+.qb-sub { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
+.qb-group { border: 0; margin: 0 0 30px; padding: 0; }
+.qb-group:last-child { margin-bottom: 0; }
+.qb-group legend { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; padding: 0; }
+.qb-opts { display: grid; gap: 10px; }
+.qb-opts.two { grid-template-columns: 1fr 1fr; }
+.qb-opt { position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; cursor: pointer; transition: border-color .2s, background .2s; }
+.qb-opt:hover { border-color: var(--line-2); }
+.qb-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.qb-box { flex: none; width: 20px; height: 20px; margin-top: 2px; border: 1.5px solid var(--line-2); border-radius: 6px; display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.qb-opt input[type=radio] + .qb-box { border-radius: 50%; }
+.qb-box::after { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent-ink); transform: scale(0); transition: transform .2s var(--ease); }
+.qb-opt input[type=radio] + .qb-box::after { border-radius: 50%; }
+.qb-opt input:checked + .qb-box { background: var(--accent); border-color: var(--accent); }
+.qb-opt input:checked + .qb-box::after { transform: scale(1); }
+.qb-opt:has(input:checked) { border-color: rgba(217, 242, 107, .55); background: rgba(217, 242, 107, .05); }
+.qb-opt input:focus-visible + .qb-box { outline: 2px solid var(--accent); outline-offset: 3px; }
+.qb-text { flex: 1; min-width: 0; }
+.qb-name { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; font-size: 16px; }
+.qb-price { flex: none; font-variant-numeric: tabular-nums; color: var(--fg); white-space: nowrap; }
+.qb-desc { display: block; color: var(--muted); font-size: 14px; margin-top: 3px; }
+.qb-opt.included { cursor: default; opacity: .7; }
+.qb-opt.included .qb-price { color: var(--accent); }
+.qb-pages { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; margin-top: 10px; }
+.qb-step { display: inline-flex; align-items: center; border: 1px solid var(--line-2); border-radius: 999px; }
+.qb-step button { width: 40px; height: 40px; border: 0; background: none; color: var(--fg); font-size: 18px; cursor: pointer; border-radius: 50%; }
+.qb-step button:hover { background: rgba(244, 238, 226, .08); }
+.qb-step button:disabled { opacity: .3; cursor: default; }
+.qb-step output { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 500; }
+.qb-summary { position: sticky; top: 92px; border-radius: 20px; background: var(--fg); color: var(--bg); padding: 32px; }
+.qb-summary .label { color: rgba(13, 12, 10, .55); margin-bottom: 10px; }
+.qb-total { font-family: var(--serif); font-size: 72px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.qb-total-note { color: rgba(13, 12, 10, .6); font-size: 15px; margin: 6px 0 22px; }
+.qb-monthly { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-top: 1px solid rgba(13, 12, 10, .15); font-size: 16px; }
+.qb-monthly b { font-family: var(--serif); font-weight: 400; font-size: 30px; font-variant-numeric: tabular-nums; }
+.qb-mo { margin-bottom: 0 !important; }
+.qb-lines { list-style: none; padding: 0; margin: 0 0 18px; border-top: 1px solid rgba(13, 12, 10, .15); }
+.qb-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 14px; color: rgba(13, 12, 10, .72); border-bottom: 1px dashed rgba(13, 12, 10, .12); }
+.qb-lines li span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--bg); }
+.qb-year { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 22px; }
+.qb-year b { font-variant-numeric: tabular-nums; }
+.qb-summary .btn { width: 100%; justify-content: center; background: var(--bg); color: var(--fg); border-color: var(--bg); font-size: 16px; padding: 15px 20px; }
+.qb-summary .btn.copied { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.qb-fine { margin: 14px 0 0; font-size: 13px; color: rgba(13, 12, 10, .55); }
+@media (max-width: 1000px) { .qb { grid-template-columns: 1fr; } .qb-summary { position: static; } }
+@media (max-width: 720px) { .qb-panel, .qb-summary { padding: 24px 20px; } .qb-opts.two { grid-template-columns: 1fr; } .qb-total { font-size: 56px; } .qb-panel h3 { font-size: 28px; } }
+
 /* Process */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
 .step { position: relative; padding-top: 32px; border-top: 1px solid var(--line-2); }
@@ -225,6 +277,7 @@ footer a:hover { color: var(--fg); }
     <nav class="nav-links" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#pricing">Pricing</a>
+      <a href="#quote">Get a quote</a>
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -348,7 +401,7 @@ footer a:hover { color: var(--fg); }
           <div class="label reveal">Pricing</div>
           <h2 id="pricing-title" class="reveal">Simple, honest <em>pricing.</em></h2>
         </div>
-        <p class="reveal">One setup price, no surprises. Prices are in Canadian dollars. Your domain name (about $15 a year) is registered in your name.</p>
+        <p class="reveal">One setup price, no surprises, in Canadian dollars. Build an exact quote below, including hosting and a domain name.</p>
       </div>
       <div class="price-grid">
         <div class="plan reveal">
@@ -390,6 +443,53 @@ footer a:hover { color: var(--fg); }
         </div>
       </div>
       <div class="price-foot reveal"><span class="eyebrow"><span class="dot"></span></span><span><b>Already have a site?</b> Fix-ups and redesigns start at $250.</span></div>
+
+      <div class="qb" id="quote">
+        <form class="qb-panel reveal" id="qb-form" aria-labelledby="qb-title">
+          <h3 id="qb-title">Build your quote</h3>
+          <p class="qb-sub">Pick a package, tick what you need, and see your price update instantly.</p>
+
+          <fieldset class="qb-group">
+            <legend>1. Package</legend>
+            <div class="qb-opts two">
+              <label class="qb-opt"><input type="radio" name="pkg" value="starter" checked><span class="qb-box"></span><span class="qb-text"><span class="qb-name">Starter <span class="qb-price">$450</span></span><span class="qb-desc">1 page, contact form</span></span></label>
+              <label class="qb-opt"><input type="radio" name="pkg" value="business"><span class="qb-box"></span><span class="qb-text"><span class="qb-name">Business <span class="qb-price">$750</span></span><span class="qb-desc">Up to 5 pages, Google profile setup</span></span></label>
+            </div>
+            <div class="qb-pages">
+              <span class="qb-text"><span class="qb-name">Extra pages</span><span class="qb-desc">$75 each, beyond what your package includes</span></span>
+              <span class="qb-step"><button type="button" data-step="-1" aria-label="One fewer page">−</button><output id="qb-pages" aria-live="polite">0</output><button type="button" data-step="1" aria-label="One more page">+</button></span>
+            </div>
+          </fieldset>
+
+          <fieldset class="qb-group">
+            <legend>2. Add-ons</legend>
+            <div class="qb-opts" id="qb-addons"></div>
+          </fieldset>
+
+          <fieldset class="qb-group">
+            <legend>3. Hosting &amp; care</legend>
+            <div class="qb-opts" id="qb-care"></div>
+          </fieldset>
+
+          <fieldset class="qb-group">
+            <legend>4. Domain name</legend>
+            <div class="qb-opts" id="qb-domain"></div>
+          </fieldset>
+        </form>
+
+        <aside class="qb-summary reveal" aria-labelledby="qb-sum-title">
+          <div class="label" id="qb-sum-title">Your estimate</div>
+          <div class="qb-total" id="qb-total">$450</div>
+          <p class="qb-total-note">one-time setup</p>
+          <ul class="qb-lines" id="qb-lines"></ul>
+          <ul class="qb-lines qb-mo" id="qb-mo-lines"></ul>
+          <div class="qb-monthly"><span>Monthly</span><b id="qb-monthly">$25/mo</b></div>
+          <div class="qb-year"><span>First-year total</span><b id="qb-year">$750</b></div>
+          <button type="button" class="btn" id="qb-copy"><span class="copy-label">Copy quote &amp; my email</span> <span class="arr" aria-hidden="true">→</span></button>
+          <p class="qb-fine" id="qb-fine">Paste it into an email to adam@amak.ca. Prices in CAD. Monthly plans can be cancelled any time. Domains are always registered in your name. You only pay once you've approved the design.</p>
+        </aside>
+      </div>
+
     </div>
   </section>
 
@@ -484,6 +584,118 @@ document.querySelectorAll('.copy-email').forEach((btn) => {
     btn._t = setTimeout(() => { label.textContent = btn.classList.contains('foot-copy') ? 'adam@amak.ca' : 'Copy my email'; btn.classList.remove('copied'); if (status) status.textContent = 'adam@amak.ca'; }, 2500);
   });
 });
+
+
+// Quote builder
+{
+  const ADDONS = [
+    { id: 'booking', name: 'Online booking', desc: 'Customers pick a time; you get an email', price: 100 },
+    { id: 'ordering', name: 'Online ordering or cake orders', desc: 'Order form for pickup or custom orders', price: 150 },
+    { id: 'gallery', name: 'Photo gallery', desc: 'Show off your work, food or shop', price: 60 },
+    { id: 'menu', name: 'Menu or price list page', desc: 'Easy-to-read services, menu and prices', price: 75, inBusiness: true },
+    { id: 'gbp', name: 'Google Business Profile setup', desc: 'Show up on Google Maps with hours and photos', price: 75, inBusiness: true },
+    { id: 'reviews', name: 'Reviews section', desc: 'Your best customer reviews on the site', price: 50 },
+    { id: 'copy', name: 'I write all the text', desc: 'You answer a few questions; I write the words', price: 80 },
+    { id: 'logo', name: 'Simple logo', desc: 'A clean text logo if you don’t have one', price: 120 },
+    { id: 'bilingual', name: 'Second language', desc: 'e.g. Italian, French, Portuguese or Spanish', price: 150 },
+    { id: 'rush', name: 'Rush launch', desc: 'Live in 3 days instead of about a week', price: 100 },
+  ];
+  const CARE = [
+    { id: 'none', name: 'No plan', desc: 'I hand the site over and you host it yourself', price: 0 },
+    { id: 'hosting', name: 'Hosting only', desc: 'Fast hosting, HTTPS and uptime checks', price: 10 },
+    { id: 'care', name: 'Care plan', desc: 'Hosting plus small edits every month', price: 25, def: true },
+    { id: 'plus', name: 'Care Plus', desc: 'Same-day edits, Google profile updates, monthly visitor report', price: 45 },
+  ];
+  const DOMAIN = [
+    { id: 'own', name: 'I already have a domain', desc: 'I\u2019ll connect your existing domain for free', price: 0, def: true },
+    { id: 'managed', name: 'Get me a domain', desc: 'yourbusiness.ca registered in your name, renewals, setup and an email forward like info@yourbusiness.ca', price: 5 },
+  ];
+  const PKG = { starter: { name: 'Starter', price: 450, pages: 1 }, business: { name: 'Business', price: 750, pages: 5 } };
+  const PAGE = 75;
+  const $ = (id) => document.getElementById(id);
+  const money = (n) => '$' + n.toLocaleString('en-CA');
+  const form = $('qb-form');
+  if (form) {
+    const opt = (type, name, o, checked) => {
+      const l = document.createElement('label'); l.className = 'qb-opt'; l.dataset.id = o.id;
+      const i = document.createElement('input'); i.type = type; i.name = name; i.value = o.id; i.checked = !!checked;
+      const b = document.createElement('span'); b.className = 'qb-box';
+      const t = document.createElement('span'); t.className = 'qb-text';
+      const n = document.createElement('span'); n.className = 'qb-name'; n.textContent = o.name;
+      const p = document.createElement('span'); p.className = 'qb-price';
+      p.textContent = type === 'radio' ? (o.price ? money(o.price) + '/mo' : 'Free') : '+' + money(o.price);
+      n.append(p);
+      const d = document.createElement('span'); d.className = 'qb-desc'; d.textContent = o.desc;
+      t.append(n, d); l.append(i, b, t); return l;
+    };
+    ADDONS.forEach((a) => $('qb-addons').append(opt('checkbox', 'addon', a, false)));
+    CARE.forEach((c) => $('qb-care').append(opt('radio', 'care', c, c.def)));
+    DOMAIN.forEach((d) => $('qb-domain').append(opt('radio', 'domain', d, d.def)));
+    let pages = 0;
+
+    function calc() {
+      const pkg = PKG[form.querySelector('input[name=pkg]:checked').value];
+      const lines = [[pkg.name + ' package (' + pkg.pages + (pkg.pages > 1 ? ' pages' : ' page') + ')', pkg.price]];
+      let total = pkg.price;
+      if (pages) { lines.push([pages + ' extra page' + (pages > 1 ? 's' : ''), pages * PAGE]); total += pages * PAGE; }
+      ADDONS.forEach((a) => {
+        const lab = form.querySelector('.qb-opt[data-id="' + a.id + '"]');
+        const inp = lab.querySelector('input'); const pr = lab.querySelector('.qb-price');
+        const incl = a.inBusiness && pkg === PKG.business;
+        lab.classList.toggle('included', incl); inp.disabled = incl;
+        pr.textContent = incl ? 'Included' : '+' + money(a.price);
+        if (incl) { inp.checked = true; lines.push([a.name, 0]); }
+        else if (inp.checked) { lines.push([a.name, a.price]); total += a.price; }
+      });
+      const care = CARE.find((c) => c.id === form.querySelector('input[name=care]:checked').value);
+      const domain = DOMAIN.find((d) => d.id === form.querySelector('input[name=domain]:checked').value);
+      const monthly = care.price + domain.price;
+      $('qb-total').textContent = money(total);
+      $('qb-monthly').textContent = monthly ? money(monthly) + '/mo' : '$0';
+      $('qb-year').textContent = money(total + monthly * 12);
+      const mo = $('qb-mo-lines'); mo.replaceChildren();
+      [[care.name, care.price], [domain.id === 'managed' ? 'Domain & email forward' : 'Your own domain', domain.price]].forEach(([n, p]) => {
+        const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = n; const b = document.createElement('span'); b.textContent = p ? money(p) + '/mo' : '$0'; li.append(a, b); mo.append(li);
+      });
+      const ul = $('qb-lines'); ul.replaceChildren();
+      lines.forEach(([n, p]) => { const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = n; const b = document.createElement('span'); b.textContent = p ? money(p) : 'Included'; li.append(a, b); ul.append(li); });
+      $('qb-pages').textContent = pages;
+      form.querySelector('[data-step="-1"]').disabled = pages === 0;
+      form.querySelector('[data-step="1"]').disabled = pages >= 15;
+      return { pkg, lines, total, care, domain, monthly };
+    }
+
+    form.addEventListener('change', (e) => {
+      if (e.target.name === 'pkg' && e.target.value === 'starter') {
+        ADDONS.filter((a) => a.inBusiness).forEach((a) => { const i = form.querySelector('.qb-opt[data-id="' + a.id + '"] input'); i.disabled = false; i.checked = false; });
+      }
+      calc();
+    });
+    form.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { pages = Math.max(0, Math.min(15, pages + Number(b.dataset.step))); calc(); }));
+    form.addEventListener('submit', (e) => e.preventDefault());
+    calc();
+
+    $('qb-copy').addEventListener('click', async () => {
+      const q = calc();
+      const text = ['Website quote request', '',
+        ...q.lines.map(([n, p]) => '- ' + n + ': ' + (p ? money(p) : 'included')),
+        '', 'One-time setup: ' + money(q.total),
+        'Hosting & care: ' + q.care.name + (q.care.price ? ' (' + money(q.care.price) + '/mo)' : ''),
+        'Domain: ' + q.domain.name + (q.domain.price ? ' (' + money(q.domain.price) + '/mo)' : ''),
+        'Monthly: ' + money(q.monthly) + '/mo',
+        'First-year total: ' + money(q.total + q.monthly * 12), '',
+        'Business name:', 'Best way to reach me:', '', 'Send to: adam@amak.ca'].join('\n');
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; }
+      catch { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch {} t.remove(); }
+      const btn = $('qb-copy'); const lab = btn.querySelector('.copy-label');
+      lab.textContent = ok ? 'Quote copied!' : 'Copy failed';
+      btn.classList.toggle('copied', ok);
+      $('qb-fine').textContent = ok ? 'Your quote is on your clipboard. Paste it into a new email to adam@amak.ca, add your business name, and send.' : 'Email adam@amak.ca with the options you picked.';
+      clearTimeout(btn._t); btn._t = setTimeout(() => { lab.textContent = 'Copy quote & my email'; btn.classList.remove('copied'); }, 3000);
+    });
+  }
+}
 
 // Gentle reveal on scroll
 const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
