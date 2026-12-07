@@ -160,39 +160,50 @@ h2 .dim { color: var(--cream-3); }
 .price-foot b { color: var(--cream); }
 
 /* Quote builder */
-.qb { margin-top: 80px; display: grid; grid-template-columns: 1.35fr .9fr; gap: 24px; align-items: start; }
-.qb-panel { border: 1px solid var(--line); background: var(--ink-2); padding: 32px; }
-.qb-panel h3 { font: 600 32px/1 var(--sans); text-transform: uppercase; letter-spacing: -.02em; margin: 0 0 8px; }
-.qb-sub { color: var(--cream-2); font-size: 15px; margin: 0 0 30px; }
-.qb-group { border: 0; margin: 0 0 30px; padding: 0; }
-.qb-group:last-child { margin-bottom: 0; }
-.qb-group legend { font: 600 13px/1 var(--sans); text-transform: uppercase; color: var(--peach); margin-bottom: 14px; padding: 0; }
-.qb-opts { display: grid; gap: 8px; }
-.qb-opts.two { grid-template-columns: 1fr 1fr; }
-.qb-opt { position: relative; display: flex; gap: 14px; align-items: flex-start; padding: 15px 16px; border: 1px solid var(--line); cursor: pointer; transition: border-color .2s, background .2s; }
-.qb-opt:hover { border-color: var(--line-2); }
+.qb { display: grid; grid-template-columns: 1.5fr .85fr; gap: 28px; align-items: start; }
+.qb-panel { display: grid; gap: 0; }
+.qb-ch { padding: 34px 0; border-top: 1px solid var(--line); }
+.qb-ch:first-child { border-top: 0; padding-top: 0; }
+.qb-ch-head { display: flex; gap: 18px; align-items: baseline; margin-bottom: 18px; }
+.qb-num { font: 600 13px/1 var(--sans); color: var(--peach); min-width: 22px; }
+.qb-ch-head h3 { font: 600 26px/1 var(--sans); text-transform: uppercase; letter-spacing: -.02em; margin: 0; }
+.qb-ch-head p { margin: 6px 0 0; color: var(--cream-2); font-size: 15px; }
+.qb-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-left: 40px; }
+@media (min-width: 1100px) { .qb-tiles.three { grid-template-columns: repeat(3, 1fr); } }
+.qb-tiles.three > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 1100px) { .qb-tiles.three > :last-child:nth-child(odd) { grid-column: auto; } }
+.qb-opt { position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 132px; padding: 18px; border: 1px solid var(--line-2); background: var(--ink-2); cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease); }
+.qb-opt:hover { border-color: var(--cream-2); transform: translateY(-2px); }
 .qb-opt input { position: absolute; opacity: 0; pointer-events: none; }
-.qb-box { flex: none; width: 18px; height: 18px; margin-top: 2px; border: 1.5px solid var(--line-2); display: grid; place-items: center; transition: background .2s, border-color .2s; }
-.qb-opt input[type=radio] + .qb-box { border-radius: 50%; }
-.qb-box::after { content: ""; width: 7px; height: 7px; background: var(--ink); transform: scale(0); transition: transform .2s var(--ease); }
-.qb-opt input[type=radio] + .qb-box::after { border-radius: 50%; }
-.qb-opt input:checked + .qb-box { background: var(--cream); border-color: var(--cream); }
-.qb-opt input:checked + .qb-box::after { transform: scale(1); }
-.qb-opt:has(input:checked) { border-color: var(--cream-2); background: rgba(251, 245, 222, .04); }
-.qb-opt input:focus-visible + .qb-box { outline: 2px solid var(--peach); outline-offset: 3px; }
-.qb-text { flex: 1; }
-.qb-name { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-size: 16px; }
-.qb-price { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.qb-desc { display: block; color: var(--cream-2); font-size: 14px; margin-top: 3px; }
-.qb-opt.included { cursor: default; opacity: .7; }
-.qb-opt.included .qb-price { color: var(--peach); }
-.qb-pages { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 16px; border: 1px solid var(--line); margin-top: 8px; }
+.qb-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.qb-name { font: 600 16px/1.2 var(--sans); text-transform: uppercase; letter-spacing: -.01em; }
+.qb-box { flex: none; width: 20px; height: 20px; border: 1.5px solid var(--cream-2); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.qb-opt[data-kind=radio] .qb-box { border-radius: 50%; }
+.qb-box::after { content: ""; width: 10px; height: 6px; border-left: 2px solid var(--cream); border-bottom: 2px solid var(--cream); transform: rotate(-45deg) scale(0); margin-top: -3px; transition: transform .2s var(--ease); }
+.qb-opt[data-kind=radio] .qb-box::after { width: 8px; height: 8px; border: 0; border-radius: 50%; background: var(--cream); margin: 0; transform: scale(0); }
+.qb-desc { color: var(--cream-2); font-size: 14px; line-height: 1.4; }
+.qb-price { margin-top: auto; padding-top: 10px; font: 600 22px/1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.qb-price small { font-size: 12px; text-transform: uppercase; letter-spacing: 0; opacity: .6; margin-left: 4px; }
+.qb-opt:has(input:checked) { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.qb-opt:has(input:checked) .qb-desc { color: rgba(25, 25, 25, .66); }
+.qb-opt:has(input:checked) .qb-box { background: var(--ink); border-color: var(--ink); }
+.qb-opt:has(input:checked) .qb-box::after { transform: rotate(-45deg) scale(1); }
+.qb-opt[data-kind=radio]:has(input:checked) .qb-box::after { transform: scale(1); }
+.qb-opt input:focus-visible ~ .qb-row .qb-box { outline: 2px solid var(--peach); outline-offset: 3px; }
+.qb-opt.included { cursor: default; }
+.qb-opt.included:hover { transform: none; }
+.qb-opt.included .qb-price { font-size: 14px; text-transform: uppercase; color: #a5602f; }
+.qb-pages { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--line-2); margin: 8px 0 0 40px; }
+.qb-pages .qb-name { display: block; }
+.qb-pages .qb-desc { display: block; margin-top: 4px; }
 .qb-step { display: inline-flex; align-items: center; border: 1px solid var(--line-2); }
 .qb-step button { width: 40px; height: 40px; border: 0; background: none; color: var(--cream); font-size: 18px; cursor: pointer; }
 .qb-step button:hover { background: rgba(251, 245, 222, .08); }
 .qb-step button:disabled { opacity: .3; cursor: default; }
 .qb-step output { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
-.qb-summary { position: sticky; top: 110px; background: var(--cream); color: var(--ink); padding: 30px; }
+.qb-foot { margin: 8px 0 0 40px; color: var(--cream-2); font-size: 15px; }
+.qb-foot b { color: var(--cream); }
+.qb-summary { position: sticky; top: 100px; background: var(--cream); color: var(--ink); padding: 30px; }
 .qb-summary .label { font: 600 13px/1 var(--sans); text-transform: uppercase; color: rgba(25, 25, 25, .55); margin-bottom: 12px; }
 .qb-total { font: 600 72px/1 var(--sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .qb-total-note { color: rgba(25, 25, 25, .6); font-size: 14px; text-transform: uppercase; font-weight: 600; margin: 8px 0 22px; }
@@ -273,8 +284,10 @@ footer a { text-decoration: none; color: var(--cream-2); }
   .f-big { top: 12%; }
   .f-copy { top: 80%; }
   .device { top: 52%; }
-  .qb-panel, .qb-summary { padding: 22px 18px; }
-  .qb-opts.two { grid-template-columns: 1fr; }
+  .qb-summary { padding: 22px 18px; }
+  .qb-tiles, .qb-pages, .qb-foot { margin-left: 0; }
+  .qb-tiles, .qb-tiles.three { grid-template-columns: 1fr; }
+  .qb-opt { min-height: 0; }
   .qb-total { font-size: 56px; }
   .grid .v1, .grid .v4 { display: none; }
   .grid .v2 { left: 8%; } .grid .v3 { right: 8%; }
@@ -406,65 +419,30 @@ footer a { text-decoration: none; color: var(--cream-2); }
       <div class="sec-head">
         <div>
           <div class="kicker reveal"><b></b>Pricing</div>
-          <h2 id="pricing-title" class="reveal">Simple,<br><span class="dim">honest pricing</span></h2>
+          <h2 id="pricing-title" class="reveal">Build your site<br><span class="dim">pick what you need</span></h2>
         </div>
-        <p class="reveal">One setup price, no surprises, in Canadian dollars. Build an exact quote below, including hosting and a domain name.</p>
+        <p class="reveal">Start with a foundation, then add only the features your business needs. Your price updates as you go, in Canadian dollars.</p>
       </div>
-      <div class="price-grid">
-        <div class="plan reveal">
-          <div class="plan-top"><h3>Starter</h3></div>
-          <div class="amount">$450<small>one-time</small></div>
-          <p class="plan-desc">A polished one-page site for businesses that just need to be found.</p>
-          <ul><li>One scrolling page, designed for you</li><li>Services, prices, hours and map</li><li>Tap-to-call and contact form</li><li>Connected to your domain</li></ul>
-          <a class="btn" href="#quote">Build a quote</a>
-        </div>
-        <div class="plan featured reveal">
-          <div class="plan-top"><h3>Business</h3><span class="badge">Most popular</span></div>
-          <div class="amount">$750<small>one-time</small></div>
-          <p class="plan-desc">A full site that takes bookings, orders or quote requests.</p>
-          <ul><li>Up to 5 pages</li><li>Menu or service catalogue</li><li>Google Business Profile setup</li><li>Everything in Starter</li></ul>
-          <a class="btn" href="#quote">Build a quote</a>
-        </div>
-        <div class="plan reveal">
-          <div class="plan-top"><h3>Care plan</h3></div>
-          <div class="amount">$25<small>/ month</small></div>
-          <p class="plan-desc">Hosting, security and updates, so you never have to think about it.</p>
-          <ul><li>Fast, secure hosting with HTTPS</li><li>Menu, price and hours updates</li><li>Small edits every month</li><li>Cancel any time</li></ul>
-          <a class="btn" href="#quote">Build a quote</a>
-        </div>
-      </div>
-      <p class="price-foot reveal"><b>Already have a site?</b> Fix-ups and redesigns start at $250.</p>
       <div class="qb" id="quote">
-        <form class="qb-panel reveal" id="qb-form" aria-labelledby="qb-title">
-          <h3 id="qb-title">Build your quote</h3>
-          <p class="qb-sub">Pick a package, tick what you need, and see your price update instantly.</p>
-
-          <fieldset class="qb-group">
-            <legend>1. Package</legend>
-            <div class="qb-opts two">
-              <label class="qb-opt"><input type="radio" name="pkg" value="starter" checked><span class="qb-box"></span><span class="qb-text"><span class="qb-name">Starter <span class="qb-price">$450</span></span><span class="qb-desc">1 page, contact form</span></span></label>
-              <label class="qb-opt"><input type="radio" name="pkg" value="business"><span class="qb-box"></span><span class="qb-text"><span class="qb-name">Business <span class="qb-price">$750</span></span><span class="qb-desc">Up to 5 pages, Google profile setup</span></span></label>
-            </div>
+        <form class="qb-panel" id="qb-form" aria-label="Build your quote">
+          <div class="qb-ch reveal">
+            <div class="qb-ch-head"><span class="qb-num">01</span><div><h3>Foundation</h3><p>Every site starts here.</p></div></div>
+            <div class="qb-tiles" id="qb-pkg"></div>
             <div class="qb-pages">
-              <span class="qb-text"><span class="qb-name">Extra pages</span><span class="qb-desc">$75 each, beyond what your package includes</span></span>
+              <span class="qb-text"><span class="qb-name">Extra pages</span><span class="qb-desc">$75 each, beyond what your foundation includes</span></span>
               <span class="qb-step"><button type="button" data-step="-1" aria-label="One fewer page">−</button><output id="qb-pages" aria-live="polite">0</output><button type="button" data-step="1" aria-label="One more page">+</button></span>
             </div>
-          </fieldset>
-
-          <fieldset class="qb-group">
-            <legend>2. Add-ons</legend>
-            <div class="qb-opts" id="qb-addons"></div>
-          </fieldset>
-
-          <fieldset class="qb-group">
-            <legend>3. Hosting &amp; care</legend>
-            <div class="qb-opts" id="qb-care"></div>
-          </fieldset>
-
-          <fieldset class="qb-group">
-            <legend>4. Domain name</legend>
-            <div class="qb-opts" id="qb-domain"></div>
-          </fieldset>
+          </div>
+          <div id="qb-cats"></div>
+          <div class="qb-ch reveal">
+            <div class="qb-ch-head"><span class="qb-num" id="qb-num-care">07</span><div><h3>Hosting &amp; care</h3><p>Keep it fast, secure and up to date.</p></div></div>
+            <div class="qb-tiles" id="qb-care"></div>
+          </div>
+          <div class="qb-ch reveal">
+            <div class="qb-ch-head"><span class="qb-num" id="qb-num-domain">08</span><div><h3>Domain</h3><p>Your address on the web, always in your name.</p></div></div>
+            <div class="qb-tiles" id="qb-domain"></div>
+          </div>
+          <p class="qb-foot"><b>Already have a site?</b> Fix-ups and redesigns start at $250. Email me and I'll take a look.</p>
         </form>
 
         <aside class="qb-summary reveal" aria-labelledby="qb-sum-title">
@@ -684,16 +662,16 @@ document.querySelectorAll('.copy-email').forEach((btn) => {
   // Quote builder
 {
   const ADDONS = [
-    { id: 'booking', name: 'Online booking', desc: 'Customers pick a time; you get an email', price: 100 },
-    { id: 'ordering', name: 'Online ordering or cake orders', desc: 'Order form for pickup or custom orders', price: 150 },
-    { id: 'gallery', name: 'Photo gallery', desc: 'Show off your work, food or shop', price: 60 },
-    { id: 'menu', name: 'Menu or price list page', desc: 'Easy-to-read services, menu and prices', price: 75, inBusiness: true },
-    { id: 'gbp', name: 'Google Business Profile setup', desc: 'Show up on Google Maps with hours and photos', price: 75, inBusiness: true },
-    { id: 'reviews', name: 'Reviews section', desc: 'Your best customer reviews on the site', price: 50 },
-    { id: 'copy', name: 'I write all the text', desc: 'You answer a few questions; I write the words', price: 80 },
-    { id: 'logo', name: 'Simple logo', desc: 'A clean text logo if you don’t have one', price: 120 },
-    { id: 'bilingual', name: 'Second language', desc: 'e.g. Italian, French, Portuguese or Spanish', price: 150 },
-    { id: 'rush', name: 'Rush launch', desc: 'Live in 3 days instead of about a week', price: 100 },
+    { cat: 'orders', id: 'booking', name: 'Online booking', desc: 'Customers pick a time; you get an email', price: 100 },
+    { cat: 'orders', id: 'ordering', name: 'Online ordering or cake orders', desc: 'Order form for pickup or custom orders', price: 150 },
+    { cat: 'show', id: 'gallery', name: 'Photo gallery', desc: 'Show off your work, food or shop', price: 60 },
+    { cat: 'show', id: 'menu', name: 'Menu or price list page', desc: 'Easy-to-read services, menu and prices', price: 75, inBusiness: true },
+    { cat: 'found', id: 'gbp', name: 'Google Business Profile setup', desc: 'Show up on Google Maps with hours and photos', price: 75, inBusiness: true },
+    { cat: 'found', id: 'reviews', name: 'Reviews section', desc: 'Your best customer reviews on the site', price: 50 },
+    { cat: 'brand', id: 'copy', name: 'I write all the text', desc: 'You answer a few questions; I write the words', price: 80 },
+    { cat: 'brand', id: 'logo', name: 'Simple logo', desc: 'A clean text logo if you don’t have one', price: 120 },
+    { cat: 'brand', id: 'bilingual', name: 'Second language', desc: 'e.g. Italian, French, Portuguese or Spanish', price: 150 },
+    { cat: 'fast', id: 'rush', name: 'Rush launch', desc: 'Live in 3 days instead of about a week', price: 100 },
   ];
   const CARE = [
     { id: 'none', name: 'No plan', desc: 'I hand the site over and you host it yourself', price: 0 },
@@ -705,27 +683,56 @@ document.querySelectorAll('.copy-email').forEach((btn) => {
     { id: 'own', name: 'I already have a domain', desc: 'I\u2019ll connect your existing domain for free', price: 0, def: true },
     { id: 'managed', name: 'Get me a domain', desc: 'yourbusiness.ca registered in your name, renewals, setup and an email forward like info@yourbusiness.ca', price: 5 },
   ];
-  const PKG = { starter: { name: 'Starter', price: 450, pages: 1 }, business: { name: 'Business', price: 750, pages: 5 } };
+  const CATS = [
+    { id: 'found', name: 'Get found', tag: 'Show up when people search nearby.' },
+    { id: 'orders', name: 'Bookings & orders', tag: 'Let customers book and buy while you sleep.' },
+    { id: 'show', name: 'Show it off', tag: 'Put your work, food and prices front and centre.' },
+    { id: 'brand', name: 'Brand & words', tag: 'Look and sound like a real brand.' },
+    { id: 'fast', name: 'Fast track', tag: 'Need it yesterday?' },
+  ];
+  const PKG = { starter: { id: 'starter', name: 'Starter', desc: 'One polished page with services, hours, map and a contact form', price: 450, pages: 1 }, business: { id: 'business', name: 'Business', desc: 'Up to 5 pages, with a menu page and Google profile setup included', price: 750, pages: 5 } };
   const PAGE = 75;
   const $ = (id) => document.getElementById(id);
   const money = (n) => '$' + n.toLocaleString('en-CA');
   const form = $('qb-form');
   if (form) {
-    const opt = (type, name, o, checked) => {
-      const l = document.createElement('label'); l.className = 'qb-opt'; l.dataset.id = o.id;
+    const opt = (type, name, o, checked, unit) => {
+      const l = document.createElement('label'); l.className = 'qb-opt reveal in'; l.dataset.id = o.id; l.dataset.kind = type;
       const i = document.createElement('input'); i.type = type; i.name = name; i.value = o.id; i.checked = !!checked;
-      const b = document.createElement('span'); b.className = 'qb-box';
-      const t = document.createElement('span'); t.className = 'qb-text';
+      const row = document.createElement('span'); row.className = 'qb-row';
       const n = document.createElement('span'); n.className = 'qb-name'; n.textContent = o.name;
-      const p = document.createElement('span'); p.className = 'qb-price';
-      p.textContent = type === 'radio' ? (o.price ? money(o.price) + '/mo' : 'Free') : '+' + money(o.price);
-      n.append(p);
+      const b = document.createElement('span'); b.className = 'qb-box'; b.setAttribute('aria-hidden', 'true');
+      row.append(n, b);
       const d = document.createElement('span'); d.className = 'qb-desc'; d.textContent = o.desc;
-      t.append(n, d); l.append(i, b, t); return l;
+      const p = document.createElement('span'); p.className = 'qb-price'; p.dataset.unit = unit;
+      setPrice(p, o.price, unit);
+      l.append(i, row, d, p); return l;
     };
-    ADDONS.forEach((a) => $('qb-addons').append(opt('checkbox', 'addon', a, false)));
-    CARE.forEach((c) => $('qb-care').append(opt('radio', 'care', c, c.def)));
-    DOMAIN.forEach((d) => $('qb-domain').append(opt('radio', 'domain', d, d.def)));
+    function setPrice(p, price, unit, included) {
+      p.replaceChildren();
+      if (included) { p.textContent = 'Included'; return; }
+      if (unit === 'mo') { p.textContent = price ? money(price) : 'Free'; if (price) { const sm = document.createElement('small'); sm.textContent = '/ month'; p.append(sm); } return; }
+      p.textContent = (unit === 'add' ? '+' : '') + money(price);
+      if (unit === 'once') { const sm = document.createElement('small'); sm.textContent = 'one-time'; p.append(sm); }
+    }
+    Object.values(PKG).forEach((k) => $('qb-pkg').append(opt('radio', 'pkg', k, k.id === 'starter', 'once')));
+    const catsEl = $('qb-cats');
+    CATS.forEach((c, ci) => {
+      const ch = document.createElement('div'); ch.className = 'qb-ch';
+      const head = document.createElement('div'); head.className = 'qb-ch-head';
+      const num = document.createElement('span'); num.className = 'qb-num'; num.textContent = String(ci + 2).padStart(2, '0');
+      const tx = document.createElement('div'); const h = document.createElement('h3'); h.textContent = c.name; const tg = document.createElement('p'); tg.textContent = c.tag; tx.append(h, tg);
+      head.append(num, tx);
+      const tiles = document.createElement('div'); tiles.className = 'qb-tiles';
+      const items = ADDONS.filter((a) => a.cat === c.id);
+      if (items.length === 3) tiles.classList.add('three');
+      items.forEach((a) => tiles.append(opt('checkbox', 'addon', a, false, 'add')));
+      ch.append(head, tiles); catsEl.append(ch);
+    });
+    $('qb-num-care').textContent = String(CATS.length + 2).padStart(2, '0');
+    $('qb-num-domain').textContent = String(CATS.length + 3).padStart(2, '0');
+    CARE.forEach((c) => $('qb-care').append(opt('radio', 'care', c, c.def, 'mo')));
+    DOMAIN.forEach((d) => $('qb-domain').append(opt('radio', 'domain', d, d.def, 'mo')));
     let pages = 0;
 
     function calc() {
@@ -736,9 +743,9 @@ document.querySelectorAll('.copy-email').forEach((btn) => {
       ADDONS.forEach((a) => {
         const lab = form.querySelector('.qb-opt[data-id="' + a.id + '"]');
         const inp = lab.querySelector('input'); const pr = lab.querySelector('.qb-price');
-        const incl = a.inBusiness && pkg === PKG.business;
+        const incl = !!(a.inBusiness && pkg === PKG.business);
         lab.classList.toggle('included', incl); inp.disabled = incl;
-        pr.textContent = incl ? 'Included' : '+' + money(a.price);
+        setPrice(pr, a.price, 'add', incl);
         if (incl) { inp.checked = true; lines.push([a.name, 0]); }
         else if (inp.checked) { lines.push([a.name, a.price]); total += a.price; }
       });
