@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Websites for Vaughan businesses · Adam Mak</title>
+<meta name="claude:search" content="A dark, editorial landing page for a local web design service. Visitors browse live demo websites for a restaurant, barbershop, plumber and bakery, compare pricing plans, and request a free mockup. Feels like a design studio portfolio.">
+<meta name="description" content="Fast, modern websites for local businesses in Vaughan, Woodbridge, Maple, Concord and Kleinburg. Free mockup before you pay anything.">
+<meta property="og:title" content="Websites for Vaughan businesses · Adam Mak">
+<meta property="og:description" content="Fast, modern websites for local businesses. Free mockup before you pay anything.">
+<meta name="theme-color" content="#0d0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0c0a;
+  --bg-2: #15130f;
+  --line: rgba(244, 238, 226, 0.10);
+  --line-2: rgba(244, 238, 226, 0.18);
+  --fg: #f4eee2;
+  --muted: rgba(244, 238, 226, 0.62);
+  --faint: rgba(244, 238, 226, 0.38);
+  --accent: #d9f26b;
+  --accent-ink: #13160a;
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap: 1200px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+img, svg { display: block; }
+.wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(13, 12, 10, .72); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 24px; }
+.brand { display: flex; align-items: baseline; gap: 2px; text-decoration: none; font-family: var(--serif); font-size: 26px; letter-spacing: -.01em; }
+.brand em { font-style: italic; color: var(--accent); }
+.nav-links { display: flex; gap: 32px; font-size: 15px; color: var(--muted); }
+.nav-links a { text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--fg); }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; font: 500 15px/1 var(--sans); text-decoration: none; border: 1px solid var(--line-2); transition: transform .25s var(--ease), background .25s, border-color .25s, color .25s; white-space: nowrap; }
+.btn:hover { transform: translateY(-1px); border-color: var(--fg); }
+.btn-accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-accent:hover { background: #e6fa8c; border-color: #e6fa8c; }
+.btn .arr { transition: transform .25s var(--ease); }
+.btn:hover .arr { transform: translateX(3px); }
+
+/* Hero */
+.hero { position: relative; padding: 96px 0 72px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; width: 900px; height: 900px; right: -320px; top: -360px; background: radial-gradient(closest-side, rgba(217, 242, 107, .13), transparent 70%); pointer-events: none; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(217, 242, 107, .15); }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 7vw, 96px); line-height: .98; letter-spacing: -.025em; margin: 22px 0 26px; }
+h1 em { font-style: italic; color: var(--accent); }
+.lede { font-size: 19px; color: var(--muted); max-width: 520px; margin: 0 0 36px; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-meta { display: flex; gap: 32px; margin-top: 52px; padding-top: 28px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.hero-meta div { font-size: 14px; color: var(--muted); }
+.hero-meta b { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; color: var(--fg); line-height: 1.1; }
+
+/* Device stack */
+.stack { position: relative; height: 520px; }
+.frame { position: absolute; border-radius: 14px; overflow: hidden; background: #1b1915; border: 1px solid var(--line-2); box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(0, 0, 0, .4); }
+.frame-bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #1f1d18; border-bottom: 1px solid var(--line); }
+.frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(244, 238, 226, .18); }
+.frame-bar span { margin-left: 10px; font-size: 11px; color: var(--faint); background: rgba(244, 238, 226, .06); padding: 3px 10px; border-radius: 6px; flex: 1; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.viewport { position: relative; overflow: hidden; background: #fff; }
+.viewport iframe { position: absolute; top: 0; left: 0; border: 0; width: 1280px; height: 1600px; transform-origin: 0 0; pointer-events: none; }
+.f1 { width: 78%; right: 0; top: 0; transform: rotate(2deg); z-index: 1; }
+.f2 { width: 70%; left: 0; top: 150px; transform: rotate(-3deg); z-index: 2; }
+.f3 { width: 36%; right: 6%; top: 250px; border-radius: 26px; z-index: 3; transform: rotate(4deg); }
+.f3 .frame-bar { display: none; }
+.f1 .viewport, .f2 .viewport { aspect-ratio: 16 / 10; }
+.f3 .viewport { aspect-ratio: 9 / 18; }
+
+/* Marquee */
+.marquee { border-block: 1px solid var(--line); padding: 22px 0; overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; gap: 48px; animation: scroll 40s linear infinite; font-family: var(--serif); font-size: 30px; color: var(--muted); }
+.marquee-track span::after { content: "✦"; margin-left: 48px; font-size: 16px; color: var(--accent); vertical-align: middle; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* Sections */
+section { padding: 120px 0; }
+.sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 64px; }
+.label { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1; letter-spacing: -.02em; margin: 0; }
+h2 em { font-style: italic; color: var(--muted); }
+.sec-head p { color: var(--muted); margin: 0; max-width: 460px; justify-self: end; }
+
+/* Work */
+.work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.card { position: relative; display: block; text-decoration: none; border-radius: 20px; border: 1px solid var(--line); background: var(--bg-2); padding: 14px; transition: border-color .35s, transform .5s var(--ease); }
+.card:hover { border-color: var(--line-2); transform: translateY(-4px); }
+.card .frame { position: relative; box-shadow: none; border-radius: 10px; }
+.card .viewport { aspect-ratio: 16 / 10.5; }
+.card .viewport iframe { transition: transform 1.2s var(--ease); }
+.card-info { display: flex; justify-content: space-between; align-items: flex-end; padding: 22px 8px 8px; gap: 16px; }
+.card-info h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 0; line-height: 1.1; }
+.card-info p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.open { flex: none; display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); transition: background .3s, color .3s, transform .3s var(--ease); }
+.card:hover .open { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); transform: rotate(-45deg); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.tags span { font-size: 12px; color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; }
+.note { margin-top: 28px; font-size: 14px; color: var(--faint); }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.feature { padding: 36px 28px 8px 0; border-right: 1px solid var(--line); }
+.feature + .feature { padding-left: 28px; }
+.feature:last-child { border-right: 0; }
+.feature .num { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 22px; }
+.feature h3 { font-weight: 500; font-size: 19px; margin: 18px 0 10px; }
+.feature p { color: var(--muted); font-size: 15px; margin: 0; }
+
+/* Pricing */
+.price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.plan { border: 1px solid var(--line); border-radius: 20px; padding: 36px 32px; background: var(--bg-2); display: flex; flex-direction: column; }
+.plan.featured { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.plan.featured .plan-desc, .plan.featured li { color: rgba(13, 12, 10, .68); }
+.plan.featured li::before { background: var(--bg); }
+.plan-top { display: flex; justify-content: space-between; align-items: center; }
+.plan h3 { font-weight: 500; font-size: 18px; margin: 0; }
+.badge { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.amount { font-family: var(--serif); font-size: 68px; line-height: 1; margin: 28px 0 6px; letter-spacing: -.02em; }
+.amount small { font-family: var(--sans); font-size: 16px; opacity: .6; letter-spacing: 0; margin-left: 4px; }
+.plan-desc { color: var(--muted); font-size: 15px; margin: 0 0 28px; min-height: 48px; }
+.plan ul { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 12px; flex: 1; }
+.plan li { position: relative; padding-left: 22px; font-size: 15px; color: var(--muted); }
+.plan li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.plan .btn { justify-content: center; }
+.plan.featured .btn { background: var(--bg); color: var(--fg); border-color: var(--bg); }
+.price-foot { margin-top: 28px; display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 15px; }
+.price-foot b { color: var(--fg); font-weight: 500; }
+
+/* Process */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+.step { position: relative; padding-top: 32px; border-top: 1px solid var(--line-2); }
+.step::before { counter-increment: step; content: "0" counter(step); position: absolute; top: -13px; left: 0; background: var(--bg); padding-right: 12px; font-size: 13px; letter-spacing: .1em; color: var(--accent); }
+.step h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 0 0 10px; line-height: 1.1; }
+.step p { color: var(--muted); margin: 0; font-size: 15px; }
+
+/* FAQ */
+.faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; }
+details { border-bottom: 1px solid var(--line); }
+details:first-child { border-top: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 26px 0; font-size: 19px; font-weight: 500; }
+summary::-webkit-details-marker { display: none; }
+summary .plus { flex: none; width: 24px; height: 24px; position: relative; }
+summary .plus::before, summary .plus::after { content: ""; position: absolute; inset: 11px 4px; background: var(--fg); transition: transform .3s var(--ease); }
+summary .plus::after { transform: rotate(90deg); }
+details[open] summary .plus::after { transform: rotate(0); }
+details p { margin: 0 0 26px; color: var(--muted); max-width: 620px; }
+
+/* CTA */
+.cta { padding: 0 0 120px; }
+.cta-box { position: relative; overflow: hidden; border-radius: 28px; background: var(--accent); color: var(--accent-ink); padding: 88px 64px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: end; }
+.cta-box::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(19, 22, 10, .2); box-shadow: 0 0 0 60px rgba(19, 22, 10, .03), 0 0 0 120px rgba(19, 22, 10, .03); }
+.cta-box h2 { color: var(--accent-ink); font-size: clamp(44px, 6vw, 84px); }
+.cta-box h2 em { color: var(--accent-ink); opacity: .55; }
+.cta-box p { margin: 0 0 24px; font-size: 18px; color: rgba(19, 22, 10, .75); }
+.cta-box .btn { background: var(--accent-ink); color: var(--accent); border-color: var(--accent-ink); font-size: 16px; padding: 16px 24px; }
+.cta-side { position: relative; z-index: 1; }
+.cta-mail { display: block; margin-top: 16px; font-size: 15px; color: rgba(19, 22, 10, .7); }
+
+footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--faint); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer a { text-decoration: none; color: var(--muted); }
+footer a:hover { color: var(--fg); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none; }
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .hero-grid, .sec-head, .faq-grid, .cta-box { grid-template-columns: 1fr; }
+  .sec-head p { justify-self: start; }
+  .stack { height: 440px; margin-top: 8px; }
+  .features, .steps { grid-template-columns: repeat(2, 1fr); }
+  .feature:nth-child(2) { border-right: 0; }
+  .feature:nth-child(3) { padding-left: 0; }
+  .price-grid { grid-template-columns: 1fr; max-width: 520px; }
+  .steps { row-gap: 48px; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .nav-links { display: none; }
+  .hero { padding: 56px 0 48px; }
+  .stack { height: 400px; }
+  .f2 { top: 110px; }
+  .f3 { top: 120px; width: 40%; }
+  section { padding: 88px 0; }
+  .work-grid { grid-template-columns: 1fr; }
+  .features, .steps { grid-template-columns: 1fr; }
+  .feature, .feature + .feature { padding: 28px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .cta-box { padding: 56px 28px; border-radius: 22px; }
+  .card-info h3 { font-size: 26px; }
+  .hero-meta { gap: 24px; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="amak sites, home">amak<em>/sites</em></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-accent" href="#contact">Free mockup <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow reveal"><span class="dot"></span>Web design for Vaughan businesses</div>
+        <h1 id="hero-title" class="reveal">Your business deserves a site that <em>works</em> as hard as you do.</h1>
+        <p class="lede reveal">I build fast, beautiful websites for local shops, salons, restaurants and trades in Vaughan, Woodbridge, Maple, Concord and Kleinburg. You see a free mockup before you pay a cent.</p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-accent" href="#contact">Get a free mockup <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="#work">See the demos</a>
+        </div>
+        <div class="hero-meta reveal">
+          <div><b>~1 week</b>from yes to launch</div>
+          <div><b>$0</b>upfront for your mockup</div>
+          <div><b>100%</b>yours: domain, content, code</div>
+        </div>
+      </div>
+      <div class="stack reveal" aria-hidden="true">
+        <div class="frame f1"><div class="frame-bar"><i></i><i></i><i></i><span>nonnalucia.example</span></div><div class="viewport"><iframe src="demos/restaurant/" loading="lazy" tabindex="-1" title="Restaurant demo preview"></iframe></div></div>
+        <div class="frame f2"><div class="frame-bar"><i></i><i></i><i></i><span>clearflowplumbing.example</span></div><div class="viewport"><iframe src="demos/plumber/" loading="lazy" tabindex="-1" title="Plumber demo preview"></iframe></div></div>
+        <div class="frame f3"><div class="viewport"><iframe src="demos/barber/" loading="lazy" tabindex="-1" title="Barber demo preview, phone size" data-w="390"></iframe></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Restaurants</span><span>Barbershops</span><span>Bakeries</span><span>Nail salons</span><span>Plumbers</span><span>Electricians</span><span>Landscapers</span><span>Auto shops</span><span>Cafés</span>
+      <span>Restaurants</span><span>Barbershops</span><span>Bakeries</span><span>Nail salons</span><span>Plumbers</span><span>Electricians</span><span>Landscapers</span><span>Auto shops</span><span>Cafés</span>
+    </div>
+  </div>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label reveal">Selected demos</div>
+          <h2 id="work-title" class="reveal">Click through a few <em>live</em> examples.</h2>
+        </div>
+        <p class="reveal">Each one is a real, working site. Tap the menus, book a fake haircut, order a cake. This is what your customers would get.</p>
+      </div>
+      <div class="work-grid">
+        <a class="card reveal" href="demos/restaurant/" target="_blank" rel="noopener">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Nonna Lucia Trattoria</span></div><div class="viewport"><iframe src="demos/restaurant/" loading="lazy" tabindex="-1" title="Nonna Lucia Trattoria demo"></iframe></div></div>
+          <div class="card-info">
+            <div>
+              <h3>Nonna Lucia Trattoria</h3>
+              <p>Italian restaurant · Woodbridge</p>
+              <div class="tags"><span>Menu tabs</span><span>Reservations</span><span>Reviews</span></div>
+            </div>
+            <span class="open" aria-hidden="true">→</span>
+          </div>
+        </a>
+        <a class="card reveal" href="demos/barber/" target="_blank" rel="noopener">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Maple Fade Studio</span></div><div class="viewport"><iframe src="demos/barber/" loading="lazy" tabindex="-1" title="Maple Fade Studio demo"></iframe></div></div>
+          <div class="card-info">
+            <div>
+              <h3>Maple Fade Studio</h3>
+              <p>Barbershop · Maple</p>
+              <div class="tags"><span>Online booking</span><span>Services & prices</span><span>Team</span></div>
+            </div>
+            <span class="open" aria-hidden="true">→</span>
+          </div>
+        </a>
+        <a class="card reveal" href="demos/plumber/" target="_blank" rel="noopener">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>ClearFlow Plumbing & Drain</span></div><div class="viewport"><iframe src="demos/plumber/" loading="lazy" tabindex="-1" title="ClearFlow Plumbing demo"></iframe></div></div>
+          <div class="card-info">
+            <div>
+              <h3>ClearFlow Plumbing</h3>
+              <p>Plumbing & drains · Concord</p>
+              <div class="tags"><span>Tap-to-call</span><span>Quote form</span><span>Service areas</span></div>
+            </div>
+            <span class="open" aria-hidden="true">→</span>
+          </div>
+        </a>
+        <a class="card reveal" href="demos/cafe/" target="_blank" rel="noopener">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Kleinburg Crumb Bakehouse</span></div><div class="viewport"><iframe src="demos/cafe/" loading="lazy" tabindex="-1" title="Kleinburg Crumb Bakehouse demo"></iframe></div></div>
+          <div class="card-info">
+            <div>
+              <h3>Kleinburg Crumb</h3>
+              <p>Bakery & café · Kleinburg</p>
+              <div class="tags"><span>Cake orders</span><span>Daily bakes</span><span>Hours & map</span></div>
+            </div>
+            <span class="open" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
+      <p class="note reveal">These are concept sites for made-up businesses, built to show what's possible. Yours would be designed around your brand, photos and customers.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="why-title" style="padding-top: 0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label reveal">What you get</div>
+          <h2 id="why-title" class="reveal">Built to turn visitors into <em>customers.</em></h2>
+        </div>
+        <p class="reveal">Most people check your website before they call, book or walk in. A slow, broken or missing site sends them to the shop down the street.</p>
+      </div>
+      <div class="features">
+        <div class="feature reveal"><div class="num">i.</div><h3>Made for phones</h3><p>Most of your visitors are on a phone. Every site is designed for small screens first, with tap-to-call up front.</p></div>
+        <div class="feature reveal"><div class="num">ii.</div><h3>Found on Google</h3><p>Clean code, fast loading and local search basics, so people searching nearby can find you.</p></div>
+        <div class="feature reveal"><div class="num">iii.</div><h3>Bookings & orders</h3><p>Reservation, booking, quote and order forms that send requests straight to your inbox.</p></div>
+        <div class="feature reveal"><div class="num">iv.</div><h3>Yours to keep</h3><p>You own your domain and everything on the site. No lock-in, no long contracts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricing-title" style="padding-top: 0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label reveal">Pricing</div>
+          <h2 id="pricing-title" class="reveal">Simple, honest <em>pricing.</em></h2>
+        </div>
+        <p class="reveal">One setup price, no surprises. Prices are in Canadian dollars. Your domain name (about $15 a year) is registered in your name.</p>
+      </div>
+      <div class="price-grid">
+        <div class="plan reveal">
+          <div class="plan-top"><h3>Starter</h3></div>
+          <div class="amount">$450<small>one-time</small></div>
+          <p class="plan-desc">A polished one-page site for businesses that just need to be found.</p>
+          <ul>
+            <li>One scrolling page, designed for you</li>
+            <li>Services, prices, hours and map</li>
+            <li>Tap-to-call and contact form</li>
+            <li>Connected to your domain</li>
+          </ul>
+          <a class="btn" href="#contact">Start with Starter</a>
+        </div>
+        <div class="plan featured reveal">
+          <div class="plan-top"><h3>Business</h3><span class="badge">Most popular</span></div>
+          <div class="amount">$750<small>one-time</small></div>
+          <p class="plan-desc">A full site that takes bookings, orders or quote requests.</p>
+          <ul>
+            <li>Up to 5 pages</li>
+            <li>Booking, ordering or quote form</li>
+            <li>Menu or service catalogue</li>
+            <li>Google Business Profile setup help</li>
+            <li>Everything in Starter</li>
+          </ul>
+          <a class="btn" href="#contact">Choose Business</a>
+        </div>
+        <div class="plan reveal">
+          <div class="plan-top"><h3>Care plan</h3></div>
+          <div class="amount">$25<small>/ month</small></div>
+          <p class="plan-desc">Hosting, security and updates, so you never have to think about it.</p>
+          <ul>
+            <li>Fast, secure hosting with HTTPS</li>
+            <li>Menu, price and hours updates</li>
+            <li>Small edits every month</li>
+            <li>Cancel any time</li>
+          </ul>
+          <a class="btn" href="#contact">Add care</a>
+        </div>
+      </div>
+      <div class="price-foot reveal"><span class="eyebrow"><span class="dot"></span></span><span><b>Already have a site?</b> Fix-ups and redesigns start at $250.</span></div>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title" style="padding-top: 0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="label reveal">How it works</div>
+          <h2 id="process-title" class="reveal">From first chat to launch in <em>about a week.</em></h2>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Free mockup</h3><p>Tell me about your business. Within 48 hours you get a mockup of your new homepage, free.</p></div>
+        <div class="step reveal"><h3>Refine</h3><p>Send your photos, logo and changes. I adjust the design until it feels right.</p></div>
+        <div class="step reveal"><h3>Launch</h3><p>Your site goes live on your own domain. You pay once you're happy with it.</p></div>
+        <div class="step reveal"><h3>Grow</h3><p>On the care plan, send me any update and I'll take care of it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title" style="padding-top: 0">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="label reveal">FAQ</div>
+        <h2 id="faq-title" class="reveal">Good <em>questions.</em></h2>
+      </div>
+      <div class="reveal">
+        <details><summary>Who builds the site?<span class="plus" aria-hidden="true"></span></summary><p>Me, Adam Mak. I'm an engineering student from Vaughan who builds websites. You deal with one person from start to finish.</p></details>
+        <details><summary>Do I have to pay before I see anything?<span class="plus" aria-hidden="true"></span></summary><p>No. The mockup is free. You only pay once you've seen your design and want to go ahead.</p></details>
+        <details><summary>I already have Instagram. Why do I need a website?<span class="plus" aria-hidden="true"></span></summary><p>Instagram is great for photos, but people searching Google for "nail salon near me" or "plumber in Concord" find websites. A site also puts your hours, prices and booking in one place.</p></details>
+        <details><summary>Can I update the site myself?<span class="plus" aria-hidden="true"></span></summary><p>On the care plan, just text or email me the change and it's done. If you'd rather do it yourself, I can set you up with a simple way to edit.</p></details>
+        <details><summary>What if I already have a website?<span class="plus" aria-hidden="true"></span></summary><p>I can fix what's broken, or redesign it from scratch. I'll show you a free mockup of the redesign first.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div id="contact" class="cta">
+    <div class="wrap">
+      <div class="cta-box reveal">
+        <h2>Let's build yours. <em>The mockup's on me.</em></h2>
+        <div class="cta-side">
+          <p>Send me your business name and what you need. I'll reply within a day.</p>
+          <a class="btn" href="mailto:adam@amak.ca?subject=Free%20website%20mockup&body=Business%20name%3A%0AWhat%20you%20do%3A%0ACurrent%20website%20or%20Instagram%20(if%20any)%3A%0ABest%20way%20to%20reach%20you%3A">Email me for a mockup <span class="arr" aria-hidden="true">→</span></a>
+          <a class="cta-mail" href="mailto:adam@amak.ca">adam@amak.ca</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Adam Mak · Vaughan, Ontario</span>
+    <span><a href="https://amak.ca">amak.ca</a> · <a href="mailto:adam@amak.ca">adam@amak.ca</a></span>
+  </div>
+</footer>
+
+<script>
+// Scale each live preview so a full desktop (or phone) layout fits its frame.
+function fitPreviews() {
+  document.querySelectorAll('.viewport iframe').forEach((f) => {
+    const vw = Number(f.dataset.w) || 1280;
+    const box = f.parentElement.clientWidth;
+    const s = box / vw;
+    f.style.width = vw + 'px';
+    f.style.height = (f.parentElement.clientHeight / s) + 'px';
+    f.style.transform = `scale(${s})`;
+  });
+}
+window.addEventListener('resize', fitPreviews);
+window.addEventListener('load', fitPreviews);
+fitPreviews();
+
+// Gentle reveal on scroll
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px' }) : null;
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 70 + 'ms';
+  io ? io.observe(el) : el.classList.add('in');
+});
+</script>
+</body>
+</html>
