@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleinburg Crumb Bakehouse | Bakery &amp; Café in Kleinburg, Vaughan</title>
+<meta name="description" content="Small-batch sourdough, laminated pastry and custom cakes, baked every morning in Kleinburg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --berry:#2b2a5c; --berry-d:#1d1c43; --butter:#f6d97a; --butter-l:#fbefc0; --jam:#c8324f; --flour:#fffaf0; --crust:#a8672e; --rye:#4a2c1a; --pink:#f4c6cf; --sage:#a9c3a0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--flour);color:var(--rye);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.08;color:var(--berry)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--jam);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;font:700 1rem Figtree;text-decoration:none;padding:.9rem 1.6rem;border-radius:99px;border:2px solid var(--berry);background:var(--berry);color:var(--butter-l);cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--jam);border-color:var(--jam);transform:translateY(-2px)}
+.btn.alt{background:transparent;color:var(--berry)}
+.btn.alt:hover{background:var(--berry);color:var(--butter-l);border-color:var(--berry)}
+
+header.site{position:sticky;top:0;z-index:30;background:var(--flour);border-bottom:2px solid var(--berry)}
+header.site .wrap{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:400 1.35rem 'Young Serif';color:var(--berry)}
+.logo svg{width:36px;height:36px}
+nav ul{display:flex;gap:1.5rem;list-style:none;font-weight:600}
+nav a{text-decoration:none}nav a:hover{color:var(--jam)}
+
+/* hero: split slab, big type + illustrated oven-tray */
+.hero{background:var(--butter);border-bottom:2px solid var(--berry);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding-top:4rem;padding-bottom:4rem}
+.hero h1{font-size:clamp(3rem,7vw,5.6rem);color:var(--berry);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--jam)}
+.hero p{font-size:1.2rem;max-width:44ch;margin:1.2rem 0 1.8rem;color:var(--rye)}
+.hero .row{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-art{position:relative;aspect-ratio:1;max-width:460px;justify-self:center;width:100%}
+.hero-art .disc{position:absolute;inset:4%;border-radius:50%;background:var(--berry)}
+.hero-art svg.loaf{position:absolute;inset:0;width:100%;height:100%}
+.seal{position:absolute;right:-2%;top:-2%;width:30%;aspect-ratio:1;animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.sec{padding:5rem 0}
+.sec-head{margin-bottom:2.4rem;max-width:620px}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+.sec-head p{margin-top:.6rem;color:#6b4a35}
+
+/* today's bakes */
+.today{background:var(--flour)}
+.bakes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.bake{border:2px solid var(--berry);border-radius:22px;padding:1.2rem;background:#fff;position:relative}
+.bake:nth-child(odd){transform:rotate(-1deg)}.bake:nth-child(even){transform:rotate(1deg)}
+.bake .ill{aspect-ratio:1.2;border-radius:14px;display:grid;place-items:center;margin-bottom:.9rem}
+.bake .ill svg{width:70%;height:auto}
+.bake h3{font-size:1.3rem}
+.bake p{font-size:.93rem;color:#6b4a35;margin:.2rem 0 .6rem}
+.tag{display:inline-block;font-weight:700;font-size:.82rem;padding:.15rem .7rem;border-radius:99px;background:var(--butter);color:var(--berry)}
+.tag.few{background:var(--jam);color:#fff}
+
+/* menu */
+.menu{background:var(--berry);color:var(--butter-l)}
+.menu h2{color:var(--butter)}
+.menu .sec-head p{color:#cfcbf0}
+.menu-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem}
+.menu h3{color:var(--pink);font-size:1.5rem;padding-bottom:.6rem;margin-bottom:.4rem;border-bottom:2px solid var(--pink)}
+.menu ul{list-style:none}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:.75rem 0;border-bottom:1px dashed rgba(246,217,122,.3)}
+.menu li b{font-weight:600}
+.menu li span.p{font-weight:700;color:var(--butter)}
+.menu li small{grid-column:1/-1;color:#bdb9e6;font-size:.9rem;line-height:1.4}
+.note{margin-top:2rem;color:#cfcbf0;font-size:.92rem}
+
+/* cake order */
+.cake .cols{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:start}
+.cake .art{background:var(--pink);border:2px solid var(--berry);border-radius:28px;padding:2rem;margin-top:1.8rem}
+.cake .art svg{width:100%;height:auto;max-width:340px;display:block;margin:auto}
+form.order{background:#fff;border:2px solid var(--berry);border-radius:24px;padding:1.8rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;box-shadow:8px 8px 0 var(--berry)}
+.full{grid-column:1/-1}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.93rem;color:var(--berry)}
+input,select,textarea{font:inherit;color:var(--rye);padding:.7rem .85rem;border:2px solid #cdb9a2;border-radius:12px;background:var(--flour);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--jam);box-shadow:0 0 0 3px rgba(200,50,79,.25)}
+textarea{min-height:90px;resize:vertical}
+.demo-msg{display:none;grid-column:1/-1;background:var(--butter-l);border:2px solid var(--berry);padding:1rem;border-radius:12px;font-weight:600;color:var(--berry)}
+.demo-msg.on{display:block}
+
+/* story */
+.story{background:var(--pink);border-block:2px solid var(--berry)}
+.story .cols{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.story p{margin-bottom:1rem;max-width:56ch}
+.story .sig{font:400 1.3rem 'Young Serif';color:var(--berry)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fact{background:var(--flour);border:2px solid var(--berry);border-radius:20px;padding:1.3rem}
+.fact b{display:block;font:400 2.4rem 'Young Serif';color:var(--jam);line-height:1}
+.fact span{font-size:.95rem}
+
+/* ig */
+.ig-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.ig .tile{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;border:2px solid var(--berry);overflow:hidden}
+.ig .tile svg{width:78%;height:78%}
+
+/* visit */
+.visit{background:var(--butter);border-top:2px solid var(--berry)}
+.visit .cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+table{border-collapse:collapse;width:100%;max-width:380px}
+th,td{text-align:left;padding:.55rem 0;border-bottom:1px dashed rgba(43,42,92,.35);font-weight:500}
+td{text-align:right;font-weight:700;color:var(--berry)}
+.map{background:var(--butter-l);border:2px solid var(--berry);border-radius:24px;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.addr{margin:.6rem 0 1.4rem;font-size:1.1rem}
+
+footer{background:var(--berry-d);color:#cfcbf0;padding:2.6rem 0 3rem;font-size:.93rem}
+footer .row{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+footer h3{color:var(--butter);font-size:1.4rem;margin-bottom:.3rem}
+footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+footer p.fine{margin-top:1.6rem;font-size:.82rem;opacity:.8}
+
+.ribbon{position:fixed;bottom:0;right:0;z-index:100;background:#111;color:#fff;font:600 12px/1.2 Figtree,sans-serif;padding:8px 13px;border-top-left-radius:8px;text-decoration:none;box-shadow:0 -2px 10px rgba(0,0,0,.3)}
+.ribbon:hover{background:#000;text-decoration:underline}
+
+@media (max-width:920px){
+  nav{display:none}
+  .hero .wrap,.cake .cols,.story .cols,.visit .cols{grid-template-columns:1fr}
+  .hero-art{max-width:340px}
+  .bakes{grid-template-columns:1fr 1fr}
+  .menu-cols{grid-template-columns:1fr;gap:2rem}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .sec{padding:3.5rem 0}
+  .bakes{grid-template-columns:1fr}
+  .bake:nth-child(n){transform:none}
+  form.order{grid-template-columns:1fr;padding:1.2rem;box-shadow:5px 5px 0 var(--berry)}
+  .ig{grid-template-columns:1fr 1fr}
+  header.site .wrap .btn{padding:.6rem 1rem;font-size:.9rem}
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="ribbon" href="https://sites.amak.ca" target="_top">Demo site by amak.ca — sites.amak.ca</a>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Kleinburg Crumb Bakehouse home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2b2a5c"/><path d="M9 24c0-8 5-12 11-12s11 4 11 12c0 2-2 3-4 3H13c-2 0-4-1-4-3Z" fill="#f6d97a"/><path d="M15 17l2 5M21 15l1 7M27 17l-1 5" stroke="#a8672e" stroke-width="2" stroke-linecap="round"/></svg>
+    Kleinburg Crumb
+  </a>
+  <nav aria-label="Main"><ul><li><a href="#bakes">Today</a></li><li><a href="#menu">Menu</a></li><li><a href="#cakes">Cakes</a></li><li><a href="#story">Story</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+  <a class="btn alt" href="#cakes">Order a cake</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Baked before the sun, gone by noon.</h1>
+    <p>Naturally leavened sourdough, buttery laminated pastry and celebration cakes, made by hand every morning in the village of Kleinburg.</p>
+    <div class="row"><a class="btn" href="#bakes">See today's bakes</a><a class="btn alt" href="#menu">Browse the menu</a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="disc"></div>
+    <svg class="loaf" viewBox="0 0 400 400" fill="none">
+      <ellipse cx="200" cy="262" rx="130" ry="30" fill="#1d1c43" opacity=".5"/>
+      <path d="M60 230c0-70 60-110 140-110s140 40 140 110c0 22-14 34-36 34H96c-22 0-36-12-36-34Z" fill="#c98a4b"/>
+      <path d="M70 224c8-58 62-90 130-90 40 0 80 12 104 40-30-18-70-26-110-22-60 6-96 36-124 72Z" fill="#e0a566" opacity=".7"/>
+      <path d="M118 160c14 20 20 44 18 68M175 140c14 26 18 56 14 90M236 144c10 24 12 52 6 82M290 168c6 16 6 34 0 52" stroke="#f9e3b4" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="120" cy="200" r="3" fill="#7a4518"/><circle cx="260" cy="190" r="3" fill="#7a4518"/><circle cx="210" cy="228" r="3" fill="#7a4518"/><circle cx="160" cy="236" r="3" fill="#7a4518"/>
+      <g fill="#f6d97a"><path d="M52 70l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M342 300l5 11 11 5-11 5-5 11-5-11-11-5 11-5z"/></g>
+    </svg>
+    <svg class="seal" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#c8324f"/><defs><path id="c" d="M60 60m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs><text font-family="Figtree" font-weight="700" font-size="11" fill="#fffaf0" letter-spacing="1.4"><textPath href="#c">HAND SHAPED • SMALL BATCH •&#160;</textPath></text><path d="M44 66c0-12 7-18 16-18s16 6 16 18c0 3-3 4-6 4H50c-3 0-6-1-6-4Z" fill="#f6d97a"/></svg>
+  </div>
+</div></section>
+
+<section class="sec today" id="bakes"><div class="wrap">
+  <div class="sec-head"><h2>Fresh out of the oven today</h2><p>The case fills up around 7:30 am. When something sells out, it is gone until tomorrow.</p></div>
+  <div class="bakes">
+    <article class="bake"><div class="ill" style="background:var(--butter)"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 52c4-22 22-34 50-34s46 12 50 34c-12 6-26-2-36-2-8 0-10 8-24 8s-16-8-24-8c-10 0-24 8-16 2Z" fill="#c98a4b"/><path d="M30 28l8 20M52 22l4 26M74 22l-2 26M94 28l-8 20" stroke="#8a4f1e" stroke-width="3" stroke-linecap="round"/></svg></div><h3>Butter croissant</h3><p>Three days of lamination, 82% European-style butter.</p><span class="tag">Baked 6:30 am</span></article>
+    <article class="bake"><div class="ill" style="background:var(--pink)"><svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="46" rx="48" ry="26" fill="#c98a4b"/><path d="M28 36l16 26M52 30l12 32M78 32l8 28" stroke="#fbefc0" stroke-width="6" stroke-linecap="round"/></svg></div><h3>Country sourdough</h3><p>Slow-fermented 36 hours. Crackly crust, open crumb.</p><span class="tag">Baked 7:00 am</span></article>
+    <article class="bake"><div class="ill" style="background:var(--sage)"><svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="42" r="30" fill="#e2b06a"/><circle cx="60" cy="42" r="30" fill="none" stroke="#a8672e" stroke-width="4"/><circle cx="50" cy="32" r="5" fill="#4a2c1a"/><circle cx="70" cy="38" r="5" fill="#4a2c1a"/><circle cx="56" cy="54" r="5" fill="#4a2c1a"/><circle cx="74" cy="56" r="4" fill="#4a2c1a"/></svg></div><h3>Brown butter cookie</h3><p>Dark chocolate, flaky salt, a chewy middle.</p><span class="tag">Baked 8:30 am</span></article>
+    <article class="bake"><div class="ill" style="background:var(--butter-l)"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M16 36h88l-8 34H24l-8-34Z" fill="#e8c07a" stroke="#a8672e" stroke-width="3"/><ellipse cx="60" cy="36" rx="44" ry="10" fill="#c8324f"/><circle cx="44" cy="34" r="5" fill="#8f1f37"/><circle cx="62" cy="38" r="5" fill="#8f1f37"/><circle cx="78" cy="33" r="5" fill="#8f1f37"/></svg></div><h3>Ontario berry tart</h3><p>Vanilla custard, seasonal berries, almond crust.</p><span class="tag few">Only a few left</span></article>
+  </div>
+</div></section>
+
+<section class="sec menu" id="menu"><div class="wrap">
+  <div class="sec-head"><h2>The everyday menu</h2><p>All prices in CAD, before HST. Oat milk is always no extra charge.</p></div>
+  <div class="menu-cols">
+    <div><h3>Bread &amp; pastry</h3><ul>
+      <li><b>Butter croissant</b><span class="p">$4.25</span></li>
+      <li><b>Almond croissant</b><span class="p">$5.50</span><small>Frangipane, toasted flaked almonds</small></li>
+      <li><b>Cinnamon bun</b><span class="p">$5.75</span><small>Cream cheese glaze</small></li>
+      <li><b>Country sourdough loaf</b><span class="p">$9.50</span></li>
+      <li><b>Rye &amp; caraway loaf</b><span class="p">$10.50</span></li>
+    </ul></div>
+    <div><h3>Sweet things</h3><ul>
+      <li><b>Brown butter cookie</b><span class="p">$3.75</span></li>
+      <li><b>Ontario berry tart</b><span class="p">$6.95</span></li>
+      <li><b>Lemon poppy loaf slice</b><span class="p">$4.50</span></li>
+      <li><b>Maple pecan sticky bun</b><span class="p">$5.95</span></li>
+      <li><b>Cake slice of the week</b><span class="p">$7.50</span><small>Ask at the counter</small></li>
+    </ul></div>
+    <div><h3>Café</h3><ul>
+      <li><b>Drip coffee</b><span class="p">$3.25</span></li>
+      <li><b>Latte or flat white</b><span class="p">$4.95</span></li>
+      <li><b>Hot chocolate</b><span class="p">$4.50</span><small>Dark, made with real chocolate</small></li>
+      <li><b>Loose-leaf tea pot</b><span class="p">$4.25</span></li>
+      <li><b>Egg &amp; cheddar sandwich</b><span class="p">$9.95</span><small>On a house milk bun</small></li>
+    </ul></div>
+  </div>
+  <p class="note">Our kitchen handles wheat, dairy, eggs, nuts and sesame. Please tell us about allergies when you order.</p>
+</div></section>
+
+<section class="sec cake" id="cakes"><div class="wrap cols">
+  <div>
+    <div class="sec-head" style="margin-bottom:0"><h2>Custom cakes for your table</h2><p>Birthdays, showers, graduations or a Tuesday. Send the details and we will reply within two days with a quote. Please order at least 5 days ahead.</p></div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 300 260" fill="none">
+        <ellipse cx="150" cy="232" rx="120" ry="14" fill="#2b2a5c" opacity=".18"/>
+        <rect x="50" y="150" width="200" height="76" rx="10" fill="#fffaf0" stroke="#2b2a5c" stroke-width="3"/>
+        <rect x="85" y="92" width="130" height="62" rx="10" fill="#f6d97a" stroke="#2b2a5c" stroke-width="3"/>
+        <path d="M50 170c12 14 24 14 36 0s24 14 36 0 24 14 36 0 24 14 36 0 24 14 36 0" stroke="#c8324f" stroke-width="6" fill="none"/>
+        <path d="M85 112c10 12 20 12 30 0s20 12 30 0 20 12 30 0 14 8 10 0" stroke="#c8324f" stroke-width="5" fill="none"/>
+        <rect x="146" y="60" width="8" height="32" fill="#2b2a5c"/><path d="M150 36c8 8 8 16 0 20-8-4-8-12 0-20Z" fill="#c8324f"/>
+        <circle cx="90" cy="206" r="6" fill="#c8324f"/><circle cx="150" cy="206" r="6" fill="#f6d97a" stroke="#2b2a5c" stroke-width="2"/><circle cx="210" cy="206" r="6" fill="#c8324f"/>
+      </svg>
+    </div>
+  </div>
+  <form class="order" id="orderForm" aria-label="Custom cake order request">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Phone or email<input name="contact" required placeholder="e.g. hello@example.com"></label>
+    <label>Pickup date<input name="date" type="date" required></label>
+    <label>Servings<select name="serv"><option>8 to 10</option><option>12 to 16</option><option>20 to 30</option><option>40 or more</option></select></label>
+    <label>Flavour<select name="flavour"><option>Vanilla bean</option><option>Dark chocolate</option><option>Lemon &amp; raspberry</option><option>Carrot &amp; cream cheese</option><option>Brown butter pecan</option></select></label>
+    <label>Filling<select name="fill"><option>Swiss meringue buttercream</option><option>Salted caramel</option><option>Seasonal berry jam</option><option>Chocolate ganache</option></select></label>
+    <label class="full">Message &amp; design ideas<textarea name="notes" placeholder="Text for the cake, colours, dietary needs..."></textarea></label>
+    <button class="btn full" type="submit">Send cake request</button>
+    <p class="demo-msg" id="demoMsg" role="status" aria-live="polite">Thanks — this is a demo. Nothing was sent or saved.</p>
+  </form>
+</div></section>
+
+<section class="sec story" id="story"><div class="wrap cols">
+  <div>
+    <h2 style="font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:1.2rem">Two ovens, one starter named Gerald</h2>
+    <p>Kleinburg Crumb started in 2019 with a home oven, a jar of sourdough starter and a stack of notebooks. Neighbours kept asking for loaves, so we opened a small bakehouse on a quiet village street.</p>
+    <p>We mill nothing fancy and hide nothing. Ontario flour, real butter, local eggs, and time. Bread rests overnight. Pastry is rolled by hand. Nothing is made in advance of the morning it is sold.</p>
+    <p class="sig">Come say hi, the coffee is hot.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>36 h</b><span>slow fermentation on every sourdough loaf</span></div>
+    <div class="fact"><b>100%</b><span>real butter, never margarine</span></div>
+    <div class="fact"><b>4:30 am</b><span>when the first oven is lit</span></div>
+    <div class="fact"><b>Ontario</b><span>flour, eggs and dairy, when we can</span></div>
+  </div>
+</div></section>
+
+<section class="sec" id="ig"><div class="wrap">
+  <div class="ig-head sec-head" style="max-width:none"><div><h2>From the bakehouse</h2><p>Illustrated examples of the kind of posts you would share. Follow along @kleinburgcrumb (demo handle).</p></div></div>
+  <div class="ig" role="list">
+    <div class="tile" role="listitem" style="background:#f6d97a"><svg viewBox="0 0 100 100" role="img" aria-label="Illustration of a croissant"><path d="M12 62c4-26 20-40 38-40s34 14 38 40c-8 6-18-4-26-4-6 0-8 8-12 8s-6-8-12-8c-8 0-18 10-26 4Z" fill="#c98a4b"/><path d="M28 36l6 18M44 28l3 24M60 28l-2 24M76 36l-6 18" stroke="#8a4f1e" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="tile" role="listitem" style="background:#2b2a5c"><svg viewBox="0 0 100 100" role="img" aria-label="Illustration of a sourdough loaf"><ellipse cx="50" cy="56" rx="38" ry="26" fill="#c98a4b"/><path d="M26 46l14 22M46 40l8 28M68 44l6 22" stroke="#fbefc0" stroke-width="6" stroke-linecap="round"/></svg></div>
+    <div class="tile" role="listitem" style="background:#f4c6cf"><svg viewBox="0 0 100 100" role="img" aria-label="Illustration of a layer cake"><rect x="20" y="52" width="60" height="30" rx="5" fill="#fffaf0" stroke="#2b2a5c" stroke-width="3"/><rect x="30" y="30" width="40" height="24" rx="5" fill="#f6d97a" stroke="#2b2a5c" stroke-width="3"/><path d="M20 62c6 6 10 6 15 0s10 6 15 0 10 6 15 0 10 6 15 0" stroke="#c8324f" stroke-width="3" fill="none"/><circle cx="50" cy="22" r="6" fill="#c8324f"/></svg></div>
+    <div class="tile" role="listitem" style="background:#a9c3a0"><svg viewBox="0 0 100 100" role="img" aria-label="Illustration of a cinnamon bun"><circle cx="50" cy="50" r="34" fill="#e2b06a"/><path d="M50 50m0 0a5 5 0 0 1 8 0a11 11 0 0 1-16 4a18 18 0 0 1 28-6a26 26 0 0 1-40 8" stroke="#8a4f1e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M26 34c8-6 14 4 22-2s16 6 26-2" stroke="#fffaf0" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
+    <div class="tile" role="listitem" style="background:#c8324f"><svg viewBox="0 0 100 100" role="img" aria-label="Illustration of a berry tart"><path d="M18 46h64l-6 28H24l-6-28Z" fill="#e8c07a" stroke="#fffaf0" stroke-width="3"/><ellipse cx="50" cy="46" rx="32" ry="9" fill="#fbefc0"/><circle cx="38" cy="42" r="6" fill="#2b2a5c"/><circle cx="52" cy="46" r="6" fill="#c8324f" stroke="#fffaf0" stroke-width="2"/><circle cx="64" cy="41" r="6" fill="#2b2a5c"/></svg></div>
+    <div class="tile" role="listitem" style="background:#fbefc0"><svg viewBox="0 0 100 100" role="img" aria-label="Illustration of a coffee cup"><path d="M22 40h50v22a20 20 0 0 1-20 20H42a20 20 0 0 1-20-20V40Z" fill="#fffaf0" stroke="#2b2a5c" stroke-width="3"/><path d="M72 46h6a8 8 0 0 1 0 16h-8" stroke="#2b2a5c" stroke-width="3" fill="none"/><path d="M36 30c-4-6 4-8 0-14M50 30c-4-6 4-8 0-14M62 30c-4-6 4-8 0-14" stroke="#a8672e" stroke-width="3" stroke-linecap="round" fill="none"/><ellipse cx="47" cy="44" rx="20" ry="3" fill="#a8672e"/></svg></div>
+  </div>
+</div></section>
+
+<section class="sec visit" id="visit"><div class="wrap cols">
+  <div>
+    <h2 style="font-size:clamp(2rem,4.4vw,3.2rem)">Come by for a warm one</h2>
+    <p class="addr"><strong>21 Mill Lane, Kleinburg, Vaughan, ON</strong><br>Phone <a href="tel:+19055550177">905-555-0177</a> &middot; <a href="mailto:hello@example.com">hello@example.com</a></p>
+    <table aria-label="Opening hours">
+      <tr><th scope="row">Monday</th><td>Closed</td></tr>
+      <tr><th scope="row">Tuesday to Friday</th><td>7 am – 5 pm</td></tr>
+      <tr><th scope="row">Saturday</th><td>7 am – 4 pm</td></tr>
+      <tr><th scope="row">Sunday</th><td>8 am – 3 pm</td></tr>
+    </table>
+    <p style="margin-top:1rem;font-size:.95rem">Free parking behind the building.</p>
+  </div>
+  <div class="map" role="img" aria-label="Simple illustrated map showing the bakehouse on Mill Lane">
+    <svg viewBox="0 0 480 360">
+      <rect width="480" height="360" fill="#fbefc0"/>
+      <rect x="0" y="0" width="150" height="120" fill="#a9c3a0"/><rect x="330" y="230" width="150" height="130" fill="#a9c3a0"/>
+      <path d="M0 200h480" stroke="#fffaf0" stroke-width="30"/><path d="M240 0v360" stroke="#fffaf0" stroke-width="22"/><path d="M0 200C100 160 160 120 330 130l150-10" stroke="#9fd0e6" stroke-width="14" fill="none" opacity=".0"/>
+      <g fill="#e7cf8a" stroke="#2b2a5c" stroke-width="2"><rect x="270" y="40" width="70" height="60" rx="6"/><rect x="360" y="40" width="80" height="60" rx="6"/><rect x="40" y="240" width="80" height="70" rx="6"/><rect x="140" y="240" width="70" height="70" rx="6"/></g>
+      <g transform="translate(300 150)"><path d="M0 50C-20 20-24 4-24-12a24 24 0 0 1 48 0C24 4 20 20 0 50Z" fill="#c8324f" stroke="#2b2a5c" stroke-width="3"/><circle cx="0" cy="-12" r="9" fill="#fffaf0"/></g>
+      <text x="262" y="228" font-family="Figtree" font-weight="700" font-size="16" fill="#2b2a5c">Mill Lane</text>
+      <text x="340" y="215" font-family="Young Serif" font-size="16" fill="#2b2a5c">Crumb</text>
+    </svg>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="row">
+    <div><h3>Kleinburg Crumb Bakehouse</h3><p>Bread, pastry and cakes baked daily in Kleinburg, Vaughan.</p></div>
+    <div><p>21 Mill Lane, Kleinburg, ON<br>905-555-0177<br>hello@example.com</p></div>
+  </div>
+  <p class="fine">&copy; 2026 Kleinburg Crumb Bakehouse. Fictional business created as a website demo.</p>
+</div></footer>
+
+<script>
+document.getElementById('orderForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var m=document.getElementById('demoMsg');m.classList.add('on');m.scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+</script>
+</body>
+</html>
