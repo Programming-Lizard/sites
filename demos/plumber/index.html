@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearFlow Plumbing &amp; Drain | Vaughan, Concord &amp; Thornhill</title>
+<meta name="description" content="Licensed, insured plumbers in Vaughan, Concord and Thornhill. 24/7 emergency service, upfront pricing, free quotes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b2540; --ink2:#12365c; --water:#1479b8; --mist:#e8f1f7; --paper:#f7fafc;
+  --alarm:#ff5a1f; --alarm-d:#d9430d; --line:#cfdde8; --text:#1c2f42; --muted:#4d6479;
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Barlow,system-ui,sans-serif;color:var(--text);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.02;letter-spacing:.005em;color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--alarm);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:700 1.15rem 'Barlow Condensed',sans-serif;letter-spacing:.03em;text-decoration:none;padding:.85rem 1.5rem;border-radius:var(--r);border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn-call{background:var(--alarm);color:#fff}
+.btn-call:hover{background:var(--alarm-d)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn svg{width:20px;height:20px}
+
+/* top bar */
+.topbar{background:var(--ink);color:#cfe2f1;font-size:.9rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding-top:.5rem;padding-bottom:.5rem;flex-wrap:wrap}
+header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.55rem 'Barlow Condensed',sans-serif;color:var(--ink);letter-spacing:.01em}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font:600 .72rem Barlow,sans-serif;color:var(--muted);letter-spacing:.04em;margin-top:-4px}
+nav ul{display:flex;gap:1.6rem;list-style:none}
+nav a{text-decoration:none;font-weight:600;font-size:.97rem}
+nav a:hover{color:var(--water)}
+.hdr-call{padding:.5rem 1.1rem;font-size:1.1rem}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 20%,rgba(20,121,184,.55),transparent 65%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding-top:4.5rem;padding-bottom:5rem}
+.badge{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,90,31,.14);border:1px solid rgba(255,138,92,.6);color:#ffc7b0;font-weight:600;padding:.3rem .85rem;border-radius:99px;font-size:.95rem}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--alarm);box-shadow:0 0 0 0 rgba(255,90,31,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+.hero h1{color:#fff;font-size:clamp(2.9rem,6.4vw,5.2rem);font-weight:800;margin:1.1rem 0 1rem;max-width:12ch}
+.hero p.lead{font-size:1.2rem;color:#c8dcec;max-width:46ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.bigcall{font-size:1.9rem;padding:1rem 1.8rem}
+.hero .facts{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1.6rem;color:#a9c6dc;font-size:.97rem;list-style:none}
+.hero .facts li::before{content:"\2713";color:#6fd0a0;font-weight:700;margin-right:.4rem}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:100%;max-width:400px;height:auto}
+.drip{animation:drip 3.2s ease-in infinite}
+@keyframes drip{0%{transform:translateY(-6px);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+
+/* sections */
+section{padding:5rem 0}
+.sec-head{max-width:640px;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(2.2rem,4.5vw,3.3rem);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:.7rem;font-size:1.08rem}
+.services{background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.svc{border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;background:var(--paper)}
+.svc svg{width:44px;height:44px;color:var(--water);margin-bottom:.9rem}
+.svc h3{font-size:1.5rem;font-weight:700;margin-bottom:.35rem}
+.svc p{color:var(--muted);font-size:.98rem}
+.svc.hot{background:var(--ink);border-color:var(--ink)}
+.svc.hot h3{color:#fff}.svc.hot p{color:#bcd3e5}.svc.hot svg{color:#ff8a5c}
+
+.why .cols{display:grid;grid-template-columns:1fr 1.2fr;gap:3.5rem;align-items:start}
+.why ul{list-style:none;display:grid;gap:1.4rem}
+.why li{display:grid;grid-template-columns:54px 1fr;gap:1rem}
+.why li .ic{width:54px;height:54px;border-radius:50%;background:var(--mist);display:grid;place-items:center;color:var(--water)}
+.why li .ic svg{width:26px;height:26px}
+.why h3{font-size:1.45rem;font-weight:700}
+.why li p{color:var(--muted)}
+.price-card{background:var(--ink);color:#fff;border-radius:14px;padding:2rem;position:sticky;top:96px}
+.price-card h3{color:#fff;font-size:1.8rem;margin-bottom:1rem}
+.price-card dl{display:grid;gap:.1rem}
+.price-card .row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px dashed rgba(255,255,255,.22)}
+.price-card dt{color:#cfe2f1}.price-card dd{font:700 1.25rem 'Barlow Condensed';white-space:nowrap}
+.price-card small{display:block;margin-top:1rem;color:#9bb8cf;font-size:.85rem}
+
+.areas{background:var(--mist)}
+.areas .cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.chips li{background:#fff;border:1px solid var(--line);padding:.45rem 1rem;border-radius:99px;font-weight:600}
+.chips li.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.areas svg{width:100%;height:auto;max-width:460px;justify-self:center}
+
+.reviews{background:#fff}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+figure.rev{border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;background:var(--paper)}
+.stars{color:#f0a500;letter-spacing:2px;font-size:1.1rem}
+figure.rev blockquote{margin:.7rem 0 1rem}
+figure.rev figcaption{font-weight:600;color:var(--ink)}
+figure.rev figcaption span{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+
+.quote .cols{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.quote h2{font-size:clamp(2.2rem,4.5vw,3.3rem);font-weight:800}
+.quote .lead{color:var(--muted);margin:.8rem 0 1.5rem}
+form.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.8rem;display:grid;gap:1rem;grid-template-columns:1fr 1fr;box-shadow:0 14px 40px -22px rgba(11,37,64,.4)}
+form.q .full{grid-column:1/-1}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.93rem;color:var(--ink)}
+input,select,textarea{font:inherit;padding:.7rem .8rem;border:1.5px solid #a9bccb;border-radius:8px;background:#fff;color:var(--text);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(20,121,184,.35);border-color:var(--water)}
+textarea{min-height:100px;resize:vertical}
+.demo-msg{display:none;grid-column:1/-1;background:#e5f6ec;border:1px solid #8fd0aa;color:#14502e;padding:1rem;border-radius:8px;font-weight:600}
+.demo-msg.on{display:block}
+
+.faq{background:#fff}
+.faq .inner{max-width:780px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:1.15rem 0;font:700 1.35rem 'Barlow Condensed';color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.7rem;color:var(--water);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 1.2rem;color:var(--muted);max-width:62ch}
+
+.cta-band{background:var(--water);color:#fff;padding:3.5rem 0;text-align:left}
+.cta-band .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.cta-band h2{color:#fff;font-size:clamp(2rem,4vw,2.8rem);font-weight:800}
+
+footer{background:var(--ink);color:#a9c6dc;padding:3rem 0 6rem;font-size:.95rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+footer h3{color:#fff;font-size:1.25rem;margin-bottom:.5rem}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer ul{list-style:none}
+footer .fine{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14);font-size:.85rem}
+
+.sticky-call{display:none}
+.ribbon{position:fixed;bottom:0;right:0;z-index:100;background:#111;color:#fff;font:600 12px/1.2 Barlow,sans-serif;padding:7px 12px;border-top-left-radius:8px;text-decoration:none;box-shadow:0 -2px 10px rgba(0,0,0,.3)}
+.ribbon:hover{background:#000;text-decoration:underline}
+.sr{position:absolute;left:-9999px}
+
+@media (max-width:920px){
+  nav{display:none}
+  .hero .wrap,.why .cols,.areas .cols,.quote .cols{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .grid,.rev-grid{grid-template-columns:1fr 1fr}
+  .price-card{position:static}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  section{padding:3.5rem 0}
+  .grid,.rev-grid{grid-template-columns:1fr}
+  form.q{grid-template-columns:1fr;padding:1.2rem}
+  .hdr-call{display:none}
+  .topbar .wrap{justify-content:center}
+  .topbar .hide-s{display:none}
+  .bigcall{font-size:1.6rem;width:100%;justify-content:center}
+  .hero .actions .btn-ghost{width:100%;justify-content:center}
+  .ribbon{bottom:74px;border-radius:8px 0 0 8px;font-size:11px}
+  .sticky-call{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--alarm);color:#fff;justify-content:center;align-items:center;gap:.6rem;font:800 1.5rem 'Barlow Condensed';text-decoration:none;padding:.95rem;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+  .sticky-call svg{width:22px;height:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="ribbon" href="https://sites.amak.ca" target="_top">Demo site by amak.ca — sites.amak.ca</a>
+
+<div class="topbar"><div class="wrap"><span>Serving Vaughan, Concord, Thornhill &amp; Woodbridge</span><span class="hide-s">Mon–Sun, 24 hours &middot; Licensed &amp; insured</span></div></div>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ClearFlow Plumbing and Drain home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C20 3 7 17 7 26a13 13 0 0 0 26 0C33 17 20 3 20 3Z" fill="#1479b8"/><path d="M13 27c3-3 5 3 7 0s4 3 7 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      <span>ClearFlow<small>Plumbing &amp; Drain</small></span>
+    </a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#services">Services</a></li><li><a href="#why">Why us</a></li><li><a href="#areas">Areas</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li>
+    </ul></nav>
+    <a class="btn btn-call hdr-call" href="tel:+19055550142">Call 905-555-0142</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="badge"><i></i>24/7 emergency plumbers, no overtime surprise</span>
+      <h1>Water where it shouldn't be? We're on the way.</h1>
+      <p class="lead">Burst pipes, backed-up drains, no hot water. A licensed ClearFlow plumber is usually at your door in Vaughan within 60 minutes.</p>
+      <div class="actions">
+        <a class="btn btn-call bigcall" href="tel:+19055550142"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.55 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.55 3.5a1 1 0 0 1-.25 1Z"/></svg>Call 905-555-0142</a>
+        <a class="btn btn-ghost" href="#quote">Get a free quote</a>
+      </div>
+      <ul class="facts"><li>Licensed &amp; insured</li><li>Upfront pricing</li><li>1-year workmanship warranty</li></ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="180" fill="#12365c"/>
+        <path d="M0 150h120a28 28 0 0 1 28 28v26" stroke="#8fb6d3" stroke-width="30" stroke-linecap="butt" transform="translate(40 -20)"/>
+        <rect x="150" y="142" width="46" height="46" rx="6" fill="#1479b8" transform="translate(30 -20)"/>
+        <path d="M148 186v90h130" stroke="#8fb6d3" stroke-width="30" transform="translate(70 -20)"/>
+        <circle cx="218" cy="170" r="26" fill="#ff5a1f"/><rect x="212" y="138" width="12" height="18" fill="#ff5a1f"/><rect x="198" y="132" width="40" height="9" rx="4" fill="#ff5a1f"/>
+        <path d="M205 170h26" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <g class="drip"><path d="M258 270c0 0-10 14-10 20a10 10 0 0 0 20 0c0-6-10-20-10-20Z" fill="#5db4ea"/></g>
+        <g class="drip" style="animation-delay:1.6s"><path d="M258 270c0 0-7 10-7 14a7 7 0 0 0 14 0c0-4-7-14-7-14Z" fill="#5db4ea"/></g>
+        <path d="M60 330h280" stroke="#1479b8" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head"><h2>Plumbing done right, the first time</h2><p>Residential and light commercial work across York Region.</p></div>
+    <div class="grid">
+      <article class="svc hot"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4 6 40h36L24 4Z"/><path d="M24 18v10M24 33.5v.5"/></svg><h3>Emergency repairs</h3><p>Burst pipes, flooding and gas-adjacent leaks. Call any hour, any day.</p></article>
+      <article class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20h36v6a12 12 0 0 1-12 12H18A12 12 0 0 1 6 26v-6Z"/><path d="M14 20v-6a4 4 0 0 1 4-4h4M16 42h16"/></svg><h3>Drain cleaning</h3><p>Camera inspection, hydro-jetting and snaking for kitchens, tubs and main lines.</p></article>
+      <article class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6h20v36H14z"/><path d="M20 14h8M24 22c-5 5-5 9 0 12 5-3 5-7 0-12Z"/></svg><h3>Water heaters</h3><p>Tank and tankless repair, replacement and same-week installation.</p></article>
+      <article class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 34c4-12 12-18 22-18h10"/><path d="M30 16V8h10v8M8 34h8v8H8z"/><path d="M24 34c4 0 7-2 8-6"/></svg><h3>Leak detection</h3><p>Find hidden leaks in walls, slabs and under floors without tearing things apart.</p></article>
+      <article class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h14a6 6 0 0 1 6 6v4"/><path d="M6 24h36v4a12 12 0 0 1-12 12H18A12 12 0 0 1 6 28v-4Z"/><path d="M12 40l-2 4M36 40l2 4"/></svg><h3>Bathroom &amp; kitchen</h3><p>Faucets, toilets, sinks, showers and full fixture installs.</p></article>
+      <article class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="26" width="36" height="14" rx="3"/><path d="M12 26V16a12 12 0 0 1 24 0v10M18 33h12"/></svg><h3>Sump pumps &amp; backwater valves</h3><p>Protect your basement before the next spring thaw or heavy storm.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap cols">
+    <div>
+      <div class="sec-head" style="margin-bottom:1.8rem"><h2>Why Vaughan neighbours call ClearFlow</h2><p>No pressure and no mystery fees. You approve the price before we pick up a wrench.</p></div>
+      <ul>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Licensed &amp; insured</h3><p>Every technician holds a valid Ontario plumbing licence. Work is fully insured and permitted where required.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6.5C16 5 14 4.5 12 4.5c-2.5 0-4.5 1.2-4.5 3.2 0 4.3 9 2.3 9 6.6 0 2-2 3.2-4.5 3.2-2.2 0-4.2-.7-5-2.3"/></svg></span><div><h3>Upfront pricing</h3><p>A written, flat-rate quote before work starts. The price we quote is the price you pay.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h3>On time, every time</h3><p>We text you a 30-minute arrival window and call when we are ten minutes out.</p></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l5 5L21 6"/></svg></span><div><h3>Clean, careful work</h3><p>Shoe covers, drop sheets, and a tidy site when we leave. Backed by a one-year workmanship warranty.</p></div></li>
+      </ul>
+    </div>
+    <aside class="price-card" aria-label="Sample flat-rate pricing">
+      <h3>Sample flat-rate prices</h3>
+      <dl>
+        <div class="row"><dt>Kitchen drain clearing</dt><dd>from $149</dd></div>
+        <div class="row"><dt>Faucet replacement</dt><dd>from $169</dd></div>
+        <div class="row"><dt>Toilet repair or swap</dt><dd>from $139</dd></div>
+        <div class="row"><dt>Main line camera inspection</dt><dd>from $229</dd></div>
+        <div class="row"><dt>50-gal water heater install</dt><dd>from $1,350</dd></div>
+      </dl>
+      <small>Demo prices for illustration. Taxes extra. Final quote given before work begins.</small>
+    </aside>
+  </div>
+</section>
+
+<section class="areas" id="areas">
+  <div class="wrap cols">
+    <div>
+      <div class="sec-head" style="margin-bottom:1.5rem"><h2>Where we work</h2><p>Our trucks are stocked and parked across York Region, so help is never far.</p></div>
+      <ul class="chips">
+        <li class="main">Vaughan</li><li class="main">Concord</li><li class="main">Thornhill</li>
+        <li>Woodbridge</li><li>Maple</li><li>Kleinburg</li><li>Richmond Hill</li><li>Markham</li><li>Bolton</li><li>North York</li>
+      </ul>
+    </div>
+    <svg viewBox="0 0 460 340" fill="none" role="img" aria-label="Stylised service area map showing Vaughan, Concord and Thornhill">
+      <rect width="460" height="340" rx="16" fill="#fff"/>
+      <g stroke="#cfdde8" stroke-width="2"><path d="M0 90h460M0 190h460M0 270h460M110 0v340M250 0v340M360 0v340"/></g>
+      <path d="M-10 300C90 250 170 260 250 200s150-60 230-130" stroke="#8fc3e6" stroke-width="12" opacity=".6"/>
+      <circle cx="230" cy="170" r="110" fill="#1479b8" opacity=".12" stroke="#1479b8" stroke-dasharray="6 6"/>
+      <g font-family="Barlow Condensed" font-weight="700" font-size="20" fill="#0b2540">
+        <circle cx="200" cy="150" r="9" fill="#ff5a1f"/><text x="214" y="146">Vaughan</text>
+        <circle cx="270" cy="205" r="7" fill="#0b2540"/><text x="282" y="210">Concord</text>
+        <circle cx="300" cy="120" r="7" fill="#0b2540"/><text x="312" y="116">Thornhill</text>
+        <circle cx="120" cy="190" r="6" fill="#4d6479"/><text x="130" y="195" font-size="16" fill="#4d6479">Woodbridge</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="sec-head"><h2>Neighbours say it best</h2><p>Sample reviews for this demo.</p></div>
+    <div class="rev-grid">
+      <figure class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Our basement started taking on water at 11 pm. Someone answered right away and Marco was here in 40 minutes. Saved our floors.</blockquote><figcaption>Priya<span>Vaughan</span></figcaption></figure>
+      <figure class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>The quote on the phone matched the final bill to the dollar. New water heater in, old one hauled away, kitchen spotless.</blockquote><figcaption>David<span>Thornhill</span></figcaption></figure>
+      <figure class="rev"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Three other companies could not find our slow drain. ClearFlow ran a camera, found the root, and fixed it the same day.</blockquote><figcaption>Elena<span>Concord</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap cols">
+    <div>
+      <h2>Get your free quote</h2>
+      <p class="lead">Tell us what is going on and we will reply within one business hour. For active leaks, please call so we can dispatch right away.</p>
+      <a class="btn btn-call" href="tel:+19055550142">Emergency? Call 905-555-0142</a>
+    </div>
+    <form class="q" id="qform" aria-label="Free quote request">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Phone<input name="phone" type="tel" required autocomplete="tel" placeholder="905-555-0100"></label>
+      <label class="full">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label class="full">What do you need?
+        <select name="service"><option>Emergency repair</option><option>Drain cleaning</option><option>Water heater</option><option>Leak detection</option><option>Bathroom or kitchen</option><option>Sump pump or backwater valve</option><option>Something else</option></select>
+      </label>
+      <label class="full">Details<textarea name="details" placeholder="Where is the problem and how long has it been happening?"></textarea></label>
+      <button class="btn btn-call full" type="submit" style="justify-content:center">Request free quote</button>
+      <p class="demo-msg" id="demoMsg" role="status" aria-live="polite">Thanks — this is a demo. No information was sent or stored.</p>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap"><div class="inner">
+    <div class="sec-head"><h2>Questions we hear a lot</h2></div>
+    <details><summary>Do you really answer 24/7?</summary><p>Yes. A real dispatcher picks up nights, weekends and holidays. Emergency rates are posted up front, so you will know the cost before we head out.</p></details>
+    <details><summary>How fast can you get to me?</summary><p>For emergencies in Vaughan, Concord and Thornhill we aim to arrive within 60 minutes. Standard bookings are usually same-day or next-day.</p></details>
+    <details><summary>Is the quote really free?</summary><p>Yes. Quotes are free and come with no obligation. If we need to diagnose a hidden problem first, we explain the diagnostic fee before we begin.</p></details>
+    <details><summary>Are you licensed and insured?</summary><p>All ClearFlow plumbers are licensed in Ontario and our company carries liability insurance. We can send proof on request.</p></details>
+    <details><summary>Do you offer a warranty?</summary><p>Every repair and installation carries a one-year workmanship warranty. Manufacturer warranties on parts and equipment apply as well.</p></details>
+    <details><summary>What payment methods do you accept?</summary><p>Debit, credit card, e-transfer and cheque for approved accounts. Payment is due when the job is complete.</p></details>
+  </div></div>
+</section>
+
+<div class="cta-band"><div class="wrap"><h2>Fast help. Fair price. Zero mess.</h2><a class="btn btn-ghost" style="background:#fff;color:var(--ink);border-color:#fff" href="tel:+19055550142">Call 905-555-0142</a></div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>ClearFlow Plumbing &amp; Drain</h3><p>Licensed residential plumbers serving Vaughan, Concord and Thornhill, day and night.</p></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+19055550142">905-555-0142</a></li><li><a href="mailto:hello@example.com">hello@example.com</a></li><li>88 Millway Crescent, Vaughan, ON</li></ul></div>
+      <div><h3>Hours</h3><ul><li>Emergency: 24 hours, 7 days</li><li>Office: Mon–Fri, 8 am – 6 pm</li></ul></div>
+    </div>
+    <p class="fine">&copy; 2026 ClearFlow Plumbing &amp; Drain. Fictional business created as a website demo. Licence number shown is not real.</p>
+  </div>
+</footer>
+
+<a class="sticky-call" href="tel:+19055550142" aria-label="Call ClearFlow now at 905-555-0142"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.5.55 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.55 3.5a1 1 0 0 1-.25 1Z"/></svg>Call now: 905-555-0142</a>
+
+<script>
+document.getElementById('qform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var m=document.getElementById('demoMsg');m.classList.add('on');m.scrollIntoView({block:'nearest',behavior:'smooth'});
+});
+</script>
+</body>
+</html>
