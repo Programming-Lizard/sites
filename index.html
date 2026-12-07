@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cinematic, calm, confident — a hardware launch page for a one-person studio.
-   IDEA: the site is a slow flight: dark loader → painted dusk sky → a mountain → your new website arriving like a product.
+   IDEA: the site is a calm flight: painted dusk sky → a mountain → your new website arriving like a product.
    PICTURE: a hand-painted sky and peak drawn on canvas; a live demo site flying in.
    COLOUR+TYPE: ink #191919, cream #fbf5de, dusk peach #f2b08f; Inter Tight, uppercase, tight.
    LAYOUT: full-bleed sticky scenes over a thin grid, then calm sections on ink. */
@@ -43,15 +43,6 @@ button { font-family: inherit; }
 .grid .h1 { top: 26%; } .grid .h2 { top: 74%; }
 
 /* Loader */
-.loader { position: fixed; inset: 0; z-index: 90; background: var(--ink); display: grid; place-items: center; transition: opacity .8s var(--ease), visibility .8s; }
-.loader.done { opacity: 0; visibility: hidden; }
-.ring { width: 64px; height: 64px; animation: spin 2.4s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.tag { position: absolute; font: 600 13px/1 var(--sans); letter-spacing: .02em; color: var(--cream); display: grid; gap: 6px; transition: transform 1.2s var(--ease); }
-.tag b { display: block; width: 46px; height: 15px; background: var(--cream); }
-.tag-a { transform: translate(-150px, -80px); }
-.tag-b { transform: translate(150px, 80px); justify-items: end; }
-.loader.go .tag-a { transform: translate(-150px, 80px); } .loader.go .tag-b { transform: translate(150px, -80px); }
 
 /* Nav */
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 70; transition: background .3s; display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 24px; pointer-events: none; }
@@ -73,14 +64,14 @@ button { font-family: inherit; }
 .vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 180px 40px rgba(20, 22, 26, .55); }
 
 /* Hero */
-.story { height: 640vh; }
+.story { height: 360vh; }
 .hero-layer { position: absolute; inset: 0; will-change: opacity, transform; }
 .h-title { position: absolute; left: 0; right: 0; top: 30%; width: min(1100px, 92vw); margin: 0 auto; font: 600 clamp(40px, 7.4vw, 110px)/.92 var(--sans); text-transform: uppercase; letter-spacing: -.03em; color: var(--cream); text-shadow: 0 2px 30px rgba(30, 30, 40, .18); }
 .h-line { display: block; white-space: nowrap; will-change: transform, letter-spacing; }
 .h-line.l3 { text-align: right; }
 .h-copy { position: absolute; left: 50%; top: 66%; width: min(330px, 80vw); font: 600 clamp(18px, 1.7vw, 22px)/1.25 var(--sans); color: var(--cream); }
-.h-copy .w { opacity: .12; transition: opacity .25s linear; }
-.h-copy .w.on { opacity: 1; }
+.h-title, .h-copy { animation: rise 1.1s var(--ease) both; } .h-copy { animation-delay: .15s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 .scroll-hint { position: absolute; right: 22%; bottom: 4%; font: 600 13px/1 var(--sans); text-transform: uppercase; color: var(--cream-2); transform: translateX(50%); }
 
 /* Scene 2 */
@@ -289,12 +280,6 @@ footer a { text-decoration: none; color: var(--cream-2); }
 </head>
 <body>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <svg class="ring" viewBox="0 0 64 64"><g id="spokes" fill="#fbf5de"></g></svg>
-  <div class="tag tag-a"><b></b>AMAK</div>
-  <div class="tag tag-b">SITES<b></b></div>
-</div>
-
 <div class="grid" aria-hidden="true"><i class="v v1"></i><i class="v v2"></i><i class="v v3"></i><i class="v v4"></i><i class="h h1"></i><i class="h h2"></i></div>
 
 <header class="nav">
@@ -317,17 +302,16 @@ footer a { text-decoration: none; color: var(--cream-2); }
     <canvas class="sky" id="sky1" aria-hidden="true"></canvas>
     <canvas class="sky" id="sky2" aria-hidden="true" style="opacity:0"></canvas>
     <div class="vignette"></div>
-    <div class="shade" id="shade1"></div>
-    <div class="hero-layer" id="heroLayer">
+        <div class="hero-layer" id="heroLayer">
       <h1 class="h-title" id="htitle">
         <span class="h-line l1">Websites that</span>
         <span class="h-line l2">bring the</span>
         <span class="h-line l3">customers in</span>
       </h1>
-      <p class="h-copy" id="hcopy">I design and build fast websites for Vaughan businesses, so the people searching for you find you, trust you and call you.</p>
+      <p class="h-copy" id="hcopy" data-static>I design and build fast websites for Vaughan businesses, so the people searching for you find you, trust you and call you.</p>
     </div>
     <div class="scroll-hint" id="hint">Scroll down to explore</div>
-    <div class="f-small" id="fsmall" style="opacity:0">The right site<br>for your business.</div>
+    <div class="f-small" id="fsmall" style="opacity:0" hidden></div>
     <div class="f-big" id="fbig" style="opacity:0">Ready in<br>about a week</div>
     <div class="device" id="device" style="opacity:0"><div class="bar"><i></i><i></i><i></i><span>nonnalucia.example</span></div><div class="viewport"><iframe src="demos/restaurant/" loading="lazy" tabindex="-1" title="Restaurant demo preview"></iframe></div></div>
     <p class="f-copy" id="fcopy" style="opacity:0">Most customers look you up before they call, book or walk in. You get a free mockup first and only pay once you love it.</p>
@@ -574,13 +558,7 @@ footer a { text-decoration: none; color: var(--cream-2); }
       r.setAttribute('transform', `rotate(${(a * 180) / Math.PI} 32 32)`); g.appendChild(r);
     }
   };
-  spokes(document.getElementById('spokes'), 48, 16, 30, 2.2);
   document.querySelectorAll('.spokes-sm').forEach((g) => spokes(g, 36, 17, 30, 2.6));
-  const loader = document.getElementById('loader');
-  setTimeout(() => loader.classList.add('go'), 250);
-  const hide = () => loader.classList.add('done');
-  window.addEventListener('load', () => setTimeout(hide, RM ? 0 : 1300));
-  setTimeout(hide, 3500);
 
   // Hand-painted sky + mountain, drawn once per size
   function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) / 2147483647); }
@@ -670,48 +648,38 @@ footer a { text-decoration: none; color: var(--cream-2); }
 
   // Word-by-word copy
   const words = (el) => { const t = el.textContent.trim().split(/\s+/); el.textContent = ''; return t.map((w, i) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w + (i < t.length - 1 ? ' ' : ''); el.appendChild(s); return s; }); };
-  const hw = words(document.getElementById('hcopy'));
-  const fw = words(document.getElementById('fcopy'));
+    const fw = words(document.getElementById('fcopy'));
 
   // Scroll-driven scenes
   const story = document.getElementById('story'), heroLayer = document.getElementById('heroLayer');
   const lines = [...document.querySelectorAll('.h-line')];
   const sky1 = document.getElementById('sky1'), sky2 = document.getElementById('sky2');
-  const shade1 = document.getElementById('shade1'), hint = document.getElementById('hint');
+  const hint = document.getElementById('hint');
   const fsmall = document.getElementById('fsmall'), fbig = document.getElementById('fbig'), device = document.getElementById('device');
   const prog = (el) => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
   const narrow = () => innerWidth < 720;
   function frame() {
     const P = RM ? 1 : prog(story);
-    const p = seg(P, 0, .46);
-    heroLayer.style.opacity = 1 - seg(P, .4, .5);
-    heroLayer.style.transform = `translateY(${-6 * seg(P, .4, .5)}vh)`;
-    sky2.style.opacity = seg(P, .42, .56);
-    shade1.style.opacity = 1 - seg(p, .02, .3);
-    sky1.style.transform = `scale(${1.12 - .1 * p}) translateY(${-5 * p}%)`;
-    const t = seg(p, 0, .4), sp = (1 - t) * (narrow() ? .06 : .18);
-    lines.forEach((l, i) => {
-      l.style.letterSpacing = `${sp - .03}em`;
-      const off = narrow() ? 0 : (i === 2 ? 1 : i === 1 ? 0 : 0) * 0;
-      l.style.transform = `translateX(${(1 - t) * (i === 2 ? -6 : 4)}vw)`;
-      l.style.opacity = .55 + .45 * t;
-    });
-    const wp = seg(p, .45, .85); hw.forEach((w, i) => w.classList.toggle('on', i / hw.length < wp));
+    const p = seg(P, 0, .4);
+    heroLayer.style.opacity = 1 - seg(P, .25, .38);
+    heroLayer.style.transform = `translateY(${-4 * seg(P, .25, .38)}vh)`;
+    sky2.style.opacity = seg(P, .3, .45);
+    sky1.style.transform = `scale(${1.04 - .04 * p}) translateY(${-3 * p}%)`;
     hint.style.opacity = 1 - seg(p, .05, .2);
 
-    const q = RM ? 1 : seg(P, .48, 1);
+    const q = RM ? 1 : seg(P, .38, .9);
     sky2.style.transform = `scale(${1.05 + .1 * q}) translateY(${-3 * q}%)`;
-    fsmall.style.opacity = seg(q, .06, .16) * (1 - seg(q, .3, .4));
+    fsmall.style.opacity = 0;
     fsmall.style.transform = `translate(-50%, -50%) scale(${1 + .15 * seg(q, 0, .4)})`;
-    const d = seg(q, .32, .72);
-    device.style.opacity = seg(q, .32, .42);
-    document.getElementById('fcopy').style.opacity = seg(q, .6, .7);
-    device.style.transform = `translate(calc(-50% + ${(1 - d) * -30}vw), calc(-50% + ${(1 - d) * 40}vh)) rotate(${(1 - d) * -14}deg) scale(${.35 + .65 * d})`;
-    fbig.style.opacity = seg(q, .55, .68);
-    fbig.style.transform = `translateY(${(1 - seg(q, .55, .72)) * 30}px)`;
-    const fp = seg(q, .7, .95); fw.forEach((w, i) => w.classList.toggle('on', i / fw.length < fp));
+    const d = seg(q, .15, .45);
+    device.style.opacity = seg(q, .15, .4);
+    document.getElementById('fcopy').style.opacity = seg(q, .35, .5);
+    device.style.transform = `translate(-50%, calc(-50% + ${(1 - d) * 8}vh))`;
+    fbig.style.opacity = seg(q, .05, .3);
+    fbig.style.transform = `translateY(${(1 - seg(q, .05, .3)) * 16}px)`;
+    const fp = seg(q, .4, .75); fw.forEach((w, i) => w.classList.toggle('on', i / fw.length < fp));
     document.querySelector('.nav').classList.toggle('solid', story.getBoundingClientRect().bottom < 80);
-    if (RM) { hw.forEach((w) => w.classList.add('on')); fw.forEach((w) => w.classList.add('on')); }
+    if (RM) { fw.forEach((w) => w.classList.add('on')); }
   }
   let ticking = false;
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, { passive: true });
