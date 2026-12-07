@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maple Fade Studio | Barbershop in Maple, Ontario</title>
+<meta name="description" content="Fades, cuts and hot-towel shaves in Maple, Ontario. Book online in under a minute. Demo website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cobalt:#1636e8;--cobalt-d:#0f27ae;--ink:#0d1230;--bone:#f2efe7;--red:#e5343a;--white:#fff;--grey:#5c6180;
+ --disp:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'Work Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bone);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);text-transform:uppercase;line-height:.92;font-weight:800;letter-spacing:.005em}
+h2{font-size:clamp(2.8rem,7vw,5.2rem);margin-bottom:22px}
+section{padding:96px 0}
+.btn{display:inline-block;font:700 1.1rem var(--disp);text-transform:uppercase;letter-spacing:.06em;padding:15px 30px;background:var(--red);color:#fff;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#c8242a;transform:translateY(-2px)}
+.btn.alt{background:#fff;color:var(--cobalt)}.btn.alt:hover{background:var(--bone)}
+
+.demo-badge{position:fixed;right:0;bottom:18px;z-index:99;background:#111;color:#fff;font:600 12px/1.3 system-ui,sans-serif;padding:9px 14px;border-radius:10px 0 0 10px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.demo-badge:hover{background:#000;text-decoration:underline}
+
+/* hero */
+.hero{background:var(--cobalt);color:#fff;position:relative;overflow:hidden;padding:0 0 70px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font:900 1.6rem var(--disp);text-transform:uppercase;text-decoration:none;letter-spacing:.03em}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav a{text-decoration:none;font-weight:500}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
+.nav .book{white-space:nowrap;background:#fff;color:var(--cobalt);padding:8px 18px;font-weight:600}
+.hero-grid{display:grid;grid-template-columns:1fr 150px;gap:40px;align-items:stretch;padding-top:40px}
+.hero h1{font-size:clamp(4.6rem,15vw,12.5rem);font-weight:900;line-height:.82}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:2px #fff}
+.hero p{font-size:1.2rem;max-width:42ch;margin:30px 0 32px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.pole{border:4px solid #fff;border-radius:80px;background:repeating-linear-gradient(-45deg,var(--red) 0 24px,#fff 24px 48px,var(--cobalt-d) 48px 72px,#fff 72px 96px);background-size:136px 136px;min-height:340px;box-shadow:inset 0 0 0 6px rgba(13,18,48,.15)}
+@media (prefers-reduced-motion:no-preference){.pole{animation:turn 3s linear infinite}@keyframes turn{to{background-position:0 136px}}}
+.ticker{background:var(--ink);color:#fff;font:800 1.3rem var(--disp);text-transform:uppercase;letter-spacing:.08em;padding:12px 0;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding-left:24px}
+
+/* services */
+.svc{list-style:none;margin-top:36px;border-top:3px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:1.2fr 2fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #c9c5b8}
+.svc h3{font-size:2.1rem}
+.svc p{color:var(--grey)}
+.svc .pr{font:800 2.2rem var(--disp)}
+.svc small{font:400 .85rem var(--body);color:var(--grey);display:block;text-align:right}
+.svc li:hover{background:#fff}
+
+/* barbers */
+#barbers{background:var(--ink);color:#fff}
+.barbers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.barber{border:2px solid #fff;padding:24px}
+.av{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font:900 2.2rem var(--disp);margin-bottom:18px;color:#fff}
+.barber:nth-child(1) .av{background:var(--cobalt)}.barber:nth-child(2) .av{background:var(--red)}.barber:nth-child(3) .av{background:#fff;color:var(--ink)}.barber:nth-child(4) .av{background:#3b44a8}
+.barber h3{font-size:2rem}
+.barber .role{color:#b8bcdd;font-size:.95rem;margin-bottom:10px}
+.barber p{font-size:.95rem;color:#dfe1f2}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:12px;margin-top:36px}
+.gal figure{position:relative;overflow:hidden;border:3px solid var(--ink)}
+.gal figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font:700 1rem var(--disp);text-transform:uppercase;letter-spacing:.08em;padding:4px 12px}
+.g1{grid-column:span 2;grid-row:span 2;background:repeating-linear-gradient(90deg,#0d1230 0 6px,#1636e8 6px 12px)}
+.g2{background:radial-gradient(circle at 30% 30%,#e5343a 0 22%,transparent 23%),#f2efe7;background-size:100% 100%}
+.g3{background:repeating-linear-gradient(0deg,#0d1230 0 4px,#f2efe7 4px 14px)}
+.g4{grid-row:span 2;background:linear-gradient(180deg,#0d1230 0 12%,#2a2f5a 50%,#d9d4c4 100%)}
+.g5{background:conic-gradient(from 45deg,#1636e8 0 25%,#fff 0 50%,#1636e8 0 75%,#fff 0);background-size:48px 48px}
+.g6{grid-column:span 2;background:repeating-linear-gradient(-45deg,#e5343a 0 18px,#fff 18px 36px,#1636e8 36px 54px,#fff 54px 72px)}
+.g7{background:radial-gradient(#0d1230 28%,transparent 30%) 0 0/24px 24px,#d9d4c4}
+.gal svg{position:absolute;inset:0;width:100%;height:100%}
+
+/* booking */
+#book{background:var(--cobalt);color:#fff}
+.bk{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.widget{background:#fff;color:var(--ink);padding:30px;border-top:8px solid var(--red)}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps span{flex:1;font:800 1rem var(--disp);text-transform:uppercase;letter-spacing:.06em;padding-bottom:6px;border-bottom:4px solid #d4d6e6;color:var(--grey)}
+.steps span.on{border-color:var(--cobalt);color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{text-align:left;font:inherit;padding:14px 16px;border:2px solid var(--ink);background:#fff;cursor:pointer;color:var(--ink)}
+.opt:hover{background:var(--bone)}
+.opt[aria-pressed="true"]{background:var(--ink);color:#fff}
+.opt b{display:block;font:800 1.3rem var(--disp);text-transform:uppercase}
+.opt span{font-size:.9rem}
+.slotlabel{font-weight:600;margin:0 0 10px}
+.days{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.days .opt{padding:8px 14px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots .opt{text-align:center;padding:10px 4px;font-weight:600}
+.slots .opt:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.row .back{background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;color:var(--grey)}
+.widget .btn:disabled{background:#c9cbdc;cursor:not-allowed;transform:none}
+.step[hidden]{display:none}
+.sum{border:2px dashed var(--ink);padding:18px;margin:12px 0}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.widget input{font:inherit;padding:12px;border:2px solid var(--ink);width:100%;margin:6px 0 4px}
+.widget label{font-weight:600;font-size:.9rem}
+.done h3{font-size:2.6rem;color:var(--cobalt);margin-bottom:8px}
+.bk .lede{max-width:40ch;font-size:1.15rem}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;margin-top:20px}
+.hours{list-style:none;margin:10px 0 26px;border-top:3px solid var(--ink)}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #c9c5b8;font-weight:500}
+.hours li.today{background:#fff}
+address{font-style:normal;line-height:1.8}
+address a{font-weight:600}
+.map{min-height:360px;position:relative;border:3px solid var(--ink);background:
+  linear-gradient(120deg,transparent 40%,#fff 40% 44%,transparent 44%),
+  linear-gradient(15deg,transparent 60%,#fff 60% 63%,transparent 63%),
+  repeating-linear-gradient(0deg,rgba(13,18,48,.07) 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,rgba(13,18,48,.07) 0 2px,transparent 2px 60px),#dcd8ca}
+.pin{position:absolute;left:55%;top:46%;transform:translate(-50%,-100%);text-align:center}
+.pin span{display:block;background:var(--red);color:#fff;font:800 1.2rem var(--disp);text-transform:uppercase;padding:6px 14px;white-space:nowrap}
+.pin i{display:block;margin:0 auto;width:0;height:0;border:9px solid transparent;border-top:12px solid var(--red)}
+.map small{position:absolute;left:12px;bottom:8px;color:#5c5a4c;font-size:.75rem}
+
+footer{background:var(--ink);color:#c5c8e2;padding:44px 0 90px;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .logo{color:#fff;display:block;margin-bottom:6px}
+footer a{color:#fff}
+
+@media (max-width:900px){
+  section{padding:68px 0}
+  .nav ul li:not(:last-child){display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .pole{min-height:70px;border-radius:40px;order:-1;background-size:136px 136px}
+  .svc li{grid-template-columns:1fr auto}
+  .svc li p{grid-column:1/-1;order:3}
+  .barbers{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:130px}
+  .g1,.g6{grid-column:span 2}
+  .bk,.visit{grid-template-columns:1fr}
+}
+@media (max-width:480px){.logo{font-size:1.25rem}.nav{gap:12px}.barbers{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}.opts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="demo-badge" href="https://sites.amak.ca" target="_top">Demo site by amak.ca — sites.amak.ca</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="#top">Maple Fade Studio</a>
+      <nav aria-label="Main"><ul>
+        <li><a href="#services">Services</a></li><li><a href="#barbers">Barbers</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#visit">Hours</a></li><li><a class="book" href="#book">Book now</a></li>
+      </ul></nav>
+    </div>
+    <div class="hero-grid" id="top">
+      <div>
+        <h1>Sharp<span>starts here.</span></h1>
+        <p>Skin fades, tapers, beard work and hot-towel shaves in Maple. Walk in or book your chair in under a minute.</p>
+        <div class="cta"><a class="btn alt" href="#book">Book a chair</a><a class="btn" href="tel:+19055550168">Call 905-555-0168</a></div>
+      </div>
+      <div class="pole" role="img" aria-label="Animated barber pole"></div>
+    </div>
+  </div>
+</header>
+<div class="ticker" aria-hidden="true"><div>Skin fades &nbsp;/&nbsp; Tapers &nbsp;/&nbsp; Line-ups &nbsp;/&nbsp; Beard trims &nbsp;/&nbsp; Hot towel shaves &nbsp;/&nbsp; Kids cuts &nbsp;/&nbsp; Skin fades &nbsp;/&nbsp; Tapers &nbsp;/&nbsp; Line-ups</div></div>
+
+<main>
+<section id="services">
+  <div class="wrap">
+    <h2>Services and prices</h2>
+    <ul class="svc">
+      <li><h3>Signature fade</h3><p>Skin, low, mid or high. Finished with a razor line-up and styling.</p><div><span class="pr">$40</span><small>45 min</small></div></li>
+      <li><h3>Classic cut</h3><p>Scissor and clipper work, wash and style.</p><div><span class="pr">$35</span><small>30 min</small></div></li>
+      <li><h3>Beard sculpt</h3><p>Shape, trim and line-up with hot towel and oil.</p><div><span class="pr">$25</span><small>20 min</small></div></li>
+      <li><h3>Cut and beard</h3><p>The full reset. Any cut plus a beard sculpt.</p><div><span class="pr">$60</span><small>60 min</small></div></li>
+      <li><h3>Hot towel shave</h3><p>Straight razor, steamed towels, aftershave balm.</p><div><span class="pr">$38</span><small>30 min</small></div></li>
+      <li><h3>Kids cut (12 and under)</h3><p>Patient barbers and a lollipop at the end.</p><div><span class="pr">$28</span><small>30 min</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="barbers">
+  <div class="wrap">
+    <h2>Your barbers</h2>
+    <div class="barbers">
+      <article class="barber"><div class="av" aria-hidden="true">DM</div><h3>Dante M.</h3><div class="role">Owner, 14 years</div><p>Skin fades and tapers. Will talk hockey for as long as you want.</p></article>
+      <article class="barber"><div class="av" aria-hidden="true">JR</div><h3>Jas R.</h3><div class="role">Senior barber, 9 years</div><p>Beard design and razor work. Known for crisp line-ups.</p></article>
+      <article class="barber"><div class="av" aria-hidden="true">TK</div><h3>Tomás K.</h3><div class="role">Barber, 5 years</div><p>Textured crops, longer styles and classic scissor cuts.</p></article>
+      <article class="barber"><div class="av" aria-hidden="true">AL</div><h3>Alex L.</h3><div class="role">Barber, 3 years</div><p>Kids cuts and clean everyday fades. Great with first-timers.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <h2>The look</h2>
+    <p>Pattern studies from the shop. Real client photos go here on your own site.</p>
+    <div class="gal">
+      <figure class="g1"><figcaption>High skin fade</figcaption></figure>
+      <figure class="g2"><figcaption>Taper</figcaption></figure>
+      <figure class="g3"><figcaption>Line-up</figcaption></figure>
+      <figure class="g4"><figcaption>Gradient</figcaption>
+        <svg viewBox="0 0 100 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="50" cy="70" r="26" fill="#f2efe7" opacity=".9"/><path d="M24 70a26 26 0 0 1 52 0z" fill="#0d1230"/></svg></figure>
+      <figure class="g5"><figcaption>Check</figcaption></figure>
+      <figure class="g6"><figcaption>Pole stripe</figcaption></figure>
+      <figure class="g7"><figcaption>Texture</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap bk">
+    <div>
+      <h2>Book your chair</h2>
+      <p class="lede">Pick a service, pick a time, done. This is a demo of how online booking could look on your site.</p>
+    </div>
+    <div class="widget" id="widget">
+      <div class="steps" aria-hidden="true"><span class="on" data-s="1">Service</span><span data-s="2">Time</span><span data-s="3">Confirm</span></div>
+
+      <div class="step" id="s1">
+        <div class="opts" id="svcOpts"></div>
+        <div class="row"><span></span><button class="btn" id="n1" disabled>Pick a time</button></div>
+      </div>
+
+      <div class="step" id="s2" hidden>
+        <p class="slotlabel">Choose a day</p>
+        <div class="days" id="days"></div>
+        <p class="slotlabel">Choose a time</p>
+        <div class="slots" id="slots"></div>
+        <div class="row"><button class="back" data-back="1">Back</button><button class="btn" id="n2" disabled>Review booking</button></div>
+      </div>
+
+      <div class="step" id="s3" hidden>
+        <div class="sum" id="sum"></div>
+        <label for="nm">Your name</label>
+        <input id="nm" autocomplete="name" placeholder="First name is fine">
+        <div class="row"><button class="back" data-back="2">Back</button><button class="btn" id="n3">Confirm booking</button></div>
+      </div>
+
+      <div class="step done" id="s4" hidden role="status">
+        <h3>You're booked</h3>
+        <p id="doneMsg"></p>
+        <p style="margin-top:10px;color:#5c6180;font-size:.9rem">Demo only. No booking was made and nothing was sent.</p>
+        <div class="row"><span></span><button class="btn" id="again">Book another</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <h2>Hours and location</h2>
+    <div class="visit">
+      <div>
+        <ul class="hours" id="hours">
+          <li data-d="1"><span>Monday</span><span>Closed</span></li>
+          <li data-d="2"><span>Tuesday</span><span>10 am to 7 pm</span></li>
+          <li data-d="3"><span>Wednesday</span><span>10 am to 7 pm</span></li>
+          <li data-d="4"><span>Thursday</span><span>10 am to 8 pm</span></li>
+          <li data-d="5"><span>Friday</span><span>10 am to 8 pm</span></li>
+          <li data-d="6"><span>Saturday</span><span>9 am to 6 pm</span></li>
+          <li data-d="0"><span>Sunday</span><span>11 am to 4 pm</span></li>
+        </ul>
+        <address>Maple Fade Studio<br>112 Rutherford Row, Unit 4<br>Maple, ON L6A 0B3<br><a href="tel:+19055550168">905-555-0168</a><br><a href="mailto:chair@example.com">chair@example.com</a><br>Free plaza parking out front.</address>
+      </div>
+      <div class="map" role="img" aria-label="Stylized map placeholder showing the shop location">
+        <div class="pin"><span>Maple Fade Studio</span><i></i></div>
+        <small>Map placeholder. A live map goes here.</small>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="#top">Maple Fade Studio</a>112 Rutherford Row, Unit 4, Maple, ON<br>905-555-0168 &middot; chair@example.com</div>
+    <div>Fictional business created for a website demo.<br>Website design by <a href="https://sites.amak.ca" target="_top">amak.ca</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var services=[['Signature fade',40,'45 min'],['Classic cut',35,'30 min'],['Beard sculpt',25,'20 min'],['Cut and beard',60,'60 min'],['Hot towel shave',38,'30 min'],['Kids cut',28,'30 min']];
+  var times=['10:00 am','10:45 am','11:30 am','12:15 pm','1:00 pm','1:45 pm','2:30 pm','3:15 pm','4:00 pm','4:45 pm','5:30 pm','6:15 pm'];
+  var sel={svc:null,day:null,time:null};
+  var dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  // highlight today in hours
+  var today=new Date().getDay(),li=document.querySelector('#hours [data-d="'+today+'"]');if(li)li.className='today';
+
+  function show(n){
+    ['s1','s2','s3','s4'].forEach(function(id,i){$(id).hidden=(i+1)!==n});
+    [].forEach.call(document.querySelectorAll('.steps span'),function(s){s.className=(+s.dataset.s<=Math.min(n,3))?'on':''});
+  }
+  function pressed(container,btn){[].forEach.call(container.children,function(c){c.setAttribute('aria-pressed',c===btn)})}
+
+  services.forEach(function(s,i){
+    var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<b>'+s[0]+'</b><span>$'+s[1]+' &middot; '+s[2]+'</span>';
+    b.onclick=function(){sel.svc=s;pressed($('svcOpts'),b);$('n1').disabled=false};
+    $('svcOpts').appendChild(b);
+  });
+
+  // next 6 open days (Mon closed)
+  var days=[],d=new Date();
+  while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==1)days.push(new Date(d))}
+  days.forEach(function(dt,i){
+    var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('aria-pressed','false');
+    var lab=dn[dt.getDay()]+' '+dt.toLocaleDateString('en-CA',{month:'short',day:'numeric'});
+    b.textContent=lab;
+    b.onclick=function(){sel.day=lab;sel.time=null;$('n2').disabled=true;pressed($('days'),b);renderSlots(i)};
+    $('days').appendChild(b);
+  });
+  function renderSlots(seed){
+    $('slots').innerHTML='';
+    times.forEach(function(t,i){
+      var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;b.setAttribute('aria-pressed','false');
+      if((i*7+seed*3)%5===0)b.disabled=true;
+      b.onclick=function(){sel.time=t;pressed($('slots'),b);$('n2').disabled=false};
+      $('slots').appendChild(b);
+    });
+  }
+  renderSlots(0);$('slots').innerHTML='<p style="grid-column:1/-1;color:#5c6180">Pick a day first.</p>';
+
+  $('n1').onclick=function(){show(2)};
+  $('n2').onclick=function(){
+    $('sum').innerHTML='<div><span>Service</span><b>'+sel.svc[0]+'</b></div><div><span>When</span><b>'+sel.day+', '+sel.time+'</b></div><div><span>Price</span><b>$'+sel.svc[1]+' CAD</b></div>';
+    show(3);
+  };
+  [].forEach.call(document.querySelectorAll('[data-back]'),function(b){b.onclick=function(){show(+b.dataset.back)}});
+  $('n3').onclick=function(){
+    var n=$('nm').value.trim();
+    $('doneMsg').textContent=(n?n+', your ':'Your ')+sel.svc[0].toLowerCase()+' is set for '+sel.day+' at '+sel.time+'. See you at 112 Rutherford Row.';
+    show(4);
+  };
+  $('again').onclick=function(){sel={svc:null,day:null,time:null};$('nm').value='';$('n1').disabled=true;$('n2').disabled=true;pressed($('svcOpts'),null);pressed($('days'),null);$('slots').innerHTML='<p style="grid-column:1/-1;color:#5c6180">Pick a day first.</p>';show(1)};
+  show(1);
+})();
+</script>
+</body>
+</html>
