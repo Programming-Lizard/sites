@@ -147,7 +147,7 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
-<a class="demo-badge" href="https://sites.amak.ca" target="_top">Demo site by amak.ca — sites.amak.ca</a>
+
 
 <header class="top">
   <div class="wrap nav">
@@ -169,7 +169,7 @@ footer a{color:#fff}
         <a class="btn btn-red" href="#reserve">Reserve a table</a>
         <a class="btn btn-line" href="tel:+19055550142">Call 905-555-0142</a>
       </div>
-      <small>Family-run since 1989 at 48 Piazza Lane, Woodbridge</small>
+      <small>Family-run since 1989 at 48 Example Lane, Woodbridge</small>
     </div>
     <svg class="plate" viewBox="0 0 400 400" role="img" aria-label="Illustration of a pizza with basil and tomato">
       <circle cx="200" cy="200" r="190" fill="#fbf8f1"/>
@@ -243,7 +243,7 @@ footer a{color:#fff}
       <p>Lucia Ferraro arrived in Woodbridge in 1974 with a rolling pin, a pot, and her mother's recipe cards. She cooked for neighbours for fifteen years before her family talked her into opening a room of her own.</p>
       <p>Today her daughter Maria runs the kitchen and her grandson Marco runs the oven. The tomatoes are canned in August by the whole family, and the pasta is still rolled by hand before lunch.</p>
       <div class="facts">
-        <div><b>35</b><span>years on Piazza Lane</span></div>
+        <div><b>35</b><span>years on Example Lane</span></div>
         <div><b>3</b><span>generations in the kitchen</span></div>
         <div><b>400</b><span>jars of tomatoes each summer</span></div>
       </div>
@@ -264,7 +264,7 @@ footer a{color:#fff}
           <li><span>Sunday</span><span>12:00 pm to 8:30 pm</span></li>
           <li><span>Monday</span><span>Closed</span></li>
         </ul>
-        <address>Nonna Lucia Trattoria<br>48 Piazza Lane<br>Woodbridge, ON L4L 0A0<br><a href="tel:+19055550142">905-555-0142</a><br><a href="mailto:ciao@example.com">ciao@example.com</a></address>
+        <address>Nonna Lucia Trattoria<br>48 Example Lane<br>Woodbridge, ON L4L 0A0<br><a href="tel:+19055550142">905-555-0142</a><br><a href="mailto:ciao@example.com">ciao@example.com</a></address>
       </div>
       <div class="map" role="img" aria-label="Stylized map placeholder showing the restaurant location">
         <div class="pin"><span>Nonna Lucia</span><svg width="24" height="14" viewBox="0 0 24 14"><path d="M0 0h24L12 14z" fill="#c4352b"/></svg></div>
@@ -309,8 +309,8 @@ footer a{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><a class="logo" href="#top">Nonna Lucia Trattoria</a>48 Piazza Lane, Woodbridge, ON<br>905-555-0142 &middot; ciao@example.com</div>
-    <div>Fictional business created for a website demo.<br>Website design by <a href="https://sites.amak.ca" target="_top">amak.ca</a></div>
+    <div><a class="logo" href="#top">Nonna Lucia Trattoria</a>48 Example Lane, Woodbridge, ON<br>905-555-0142 &middot; ciao@example.com</div>
+    <div>Fictional business created for a website demo.<br>Website design by </div>
   </div>
 </footer>
 
@@ -335,5 +335,17 @@ footer a{color:#fff}
   f.addEventListener('submit',function(e){e.preventDefault();th.hidden=false;th.scrollIntoView({block:'nearest'});f.reset();});
 })();
 </script>
+
+<style id="amak-back-css">
+.amak-back{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;background:#191919;color:#fbf5de;border:1px solid rgba(251,245,222,.35);font:600 14px/1.2 "Inter Tight","Helvetica Neue",Arial,sans-serif;text-decoration:none;box-shadow:0 14px 34px -10px rgba(0,0,0,.55);transition:transform .2s,background .2s}
+.amak-back:hover{transform:translateY(-2px);background:#262624}
+.amak-back .arw{display:grid;place-items:center;width:30px;height:30px;background:#fbf5de;color:#191919;font-size:17px}
+.amak-back small{display:block;font-weight:500;font-size:11px;opacity:.65;text-transform:none;letter-spacing:0}
+.amak-back b{text-transform:uppercase;letter-spacing:.02em;font-weight:600}
+html.in-frame .amak-back{display:none}
+@media (max-width:720px){.amak-back{bottom:84px;left:12px;padding:8px 12px 8px 8px}.amak-back .arw{width:26px;height:26px}}
+</style>
+<a class="amak-back" href="/#work" aria-label="Back to all demos on amak sites"><span class="arw" aria-hidden="true">&larr;</span><span><b>Back to all demos</b><small>Demo site &middot; made-up business</small></span></a>
+<script>if(window.top!==window.self)document.documentElement.classList.add('in-frame');</script>
 </body>
 </html>
