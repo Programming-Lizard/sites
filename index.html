@@ -428,7 +428,7 @@ footer a { text-decoration: none; color: var(--cream-2); }
       <div class="features">
         <div class="feature reveal"><div class="num">01</div><h3>Made for phones</h3><p>Most visitors are on a phone. Every site is designed for small screens first, with tap-to-call up front.</p></div>
         <div class="feature reveal"><div class="num">02</div><h3>Found on Google</h3><p>Clean code, fast loading and local search basics, so people searching nearby can find you.</p></div>
-        <div class="feature reveal"><div class="num">03</div><h3>Bookings &amp; orders</h3><p>Reservation, booking, quote and order forms that send requests straight to your inbox.</p></div>
+        <div class="feature reveal"><div class="num">03</div><h3>Bookings &amp; orders</h3><p>Quote, order and contact forms that land in your inbox, plus links to your booking tool.</p></div>
         <div class="feature reveal"><div class="num">04</div><h3>Yours to keep</h3><p>You own your domain and everything on the site. No lock-in, no long contracts.</p></div>
       </div>
     </div>
@@ -508,7 +508,7 @@ footer a { text-decoration: none; color: var(--cream-2); }
         <details><summary>Who builds the site?<span class="plus" aria-hidden="true"></span></summary><p>Me, Adam Mak. I'm an engineering student from Vaughan who builds websites. You deal with one person from start to finish.</p></details>
         <details><summary>Do I have to pay before I see anything?<span class="plus" aria-hidden="true"></span></summary><p>No. The mockup is free. You only pay once you've seen your design and want to go ahead.</p></details>
         <details><summary>I already have Instagram. Why do I need a website?<span class="plus" aria-hidden="true"></span></summary><p>Instagram is great for photos, but people searching Google for "nail salon near me" or "plumber in Concord" find websites. A site also puts your hours, prices and booking in one place.</p></details>
-        <details><summary>Can I update the site myself?<span class="plus" aria-hidden="true"></span></summary><p>On the care plan, just text or email me the change and it's done. If you'd rather do it yourself, I can set you up with a simple way to edit.</p></details>
+        <details><summary>Can I update the site myself?<span class="plus" aria-hidden="true"></span></summary><p>On a care plan, just text or email me the change and I'll make it, usually within a few days. Without a plan, small changes are $25 each.</p></details>
         <details><summary>What if I already have a website?<span class="plus" aria-hidden="true"></span></summary><p>I can fix what's broken, or redesign it from scratch. I'll show you a free mockup of the redesign first.</p></details>
 
       </div>
@@ -726,22 +726,22 @@ document.querySelectorAll('.copy-email').forEach((btn) => {
   // Quote builder
 {
   const ADDONS = [
-    { cat: 'orders', id: 'booking', name: 'Online booking', desc: 'Customers pick a time; you get an email', price: 100 },
-    { cat: 'orders', id: 'ordering', name: 'Online ordering or cake orders', desc: 'Order form for pickup or custom orders', price: 150 },
+    { cat: 'orders', id: 'booking', name: 'Online booking', desc: 'Customers book a time through a free tool like Calendly or Square, linked right on your site', price: 100 },
+    { cat: 'orders', id: 'ordering', name: 'Online ordering or cake orders', desc: 'An order request form for pickup or custom cakes, sent to your email. Customers pay in store', price: 150 },
     { cat: 'show', id: 'gallery', name: 'Photo gallery', desc: 'Show off your work, food or shop', price: 60 },
     { cat: 'show', id: 'menu', name: 'Menu or price list page', desc: 'Easy-to-read services, menu and prices', price: 75, inBusiness: true },
-    { cat: 'found', id: 'gbp', name: 'Google Business Profile setup', desc: 'Show up on Google Maps with hours and photos', price: 75, inBusiness: true },
-    { cat: 'found', id: 'reviews', name: 'Reviews section', desc: 'Your best customer reviews on the site', price: 50 },
+    { cat: 'found', id: 'gbp', name: 'Google Business Profile setup', desc: 'I set up your Google Maps listing with hours and photos. You confirm it with Google', price: 75, inBusiness: true },
+    { cat: 'found', id: 'reviews', name: 'Reviews section', desc: 'Your best real customer reviews, featured on your site', price: 50 },
     { cat: 'brand', id: 'copy', name: 'I write all the text', desc: 'You answer a few questions; I write the words', price: 80 },
-    { cat: 'brand', id: 'logo', name: 'Simple logo', desc: 'A clean text logo if you don’t have one', price: 120 },
-    { cat: 'brand', id: 'bilingual', name: 'Second language', desc: 'e.g. Italian, French, Portuguese or Spanish', price: 150 },
-    { cat: 'fast', id: 'rush', name: 'Rush launch', desc: 'Live in 3 days instead of about a week', price: 100 },
+    { cat: 'brand', id: 'logo', name: 'Simple logo', desc: 'A clean text-based logo if you don’t have one yet', price: 120 },
+    { cat: 'brand', id: 'bilingual', name: 'Second language', desc: 'Every page in a second language, like Italian or Portuguese. I translate, you give it a final check', price: 150 },
+    { cat: 'fast', id: 'rush', name: 'Rush launch', desc: 'Live in 3 days instead of about a week, once I have your content', price: 100 },
   ];
   const CARE = [
     { id: 'none', name: 'No plan', desc: 'I hand the site over and you host it yourself', price: 0 },
-    { id: 'hosting', name: 'Hosting only', desc: 'Fast hosting, HTTPS and uptime checks', price: 10 },
+    { id: 'hosting', name: 'Hosting only', desc: 'Fast, secure hosting with HTTPS and outage alerts', price: 10 },
     { id: 'care', name: 'Care plan', desc: 'Hosting plus small edits every month', price: 25, def: true },
-    { id: 'plus', name: 'Care Plus', desc: 'Same-day edits, Google profile updates, monthly visitor report', price: 45 },
+    { id: 'plus', name: 'Care Plus', desc: 'Edits within 1 business day, Google listing updates and a monthly visitor report', price: 45 },
   ];
   const DOMAIN = [
     { id: 'own', name: 'I already have a domain', desc: 'I\u2019ll connect your existing domain for free', price: 0, def: true },
