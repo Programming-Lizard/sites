@@ -145,7 +145,7 @@ footer a{color:#fff}
 </style>
 </head>
 <body>
-<a class="demo-badge" href="https://sites.amak.ca" target="_top">Demo site by amak.ca — sites.amak.ca</a>
+
 
 <header class="hero">
   <div class="wrap">
@@ -264,7 +264,7 @@ footer a{color:#fff}
           <li data-d="6"><span>Saturday</span><span>9 am to 6 pm</span></li>
           <li data-d="0"><span>Sunday</span><span>11 am to 4 pm</span></li>
         </ul>
-        <address>Maple Fade Studio<br>112 Rutherford Row, Unit 4<br>Maple, ON L6A 0B3<br><a href="tel:+19055550168">905-555-0168</a><br><a href="mailto:chair@example.com">chair@example.com</a><br>Free plaza parking out front.</address>
+        <address>Maple Fade Studio<br>112 Example Row, Unit 4<br>Maple, ON L6A 0B3<br><a href="tel:+19055550168">905-555-0168</a><br><a href="mailto:chair@example.com">chair@example.com</a><br>Free plaza parking out front.</address>
       </div>
       <div class="map" role="img" aria-label="Stylized map placeholder showing the shop location">
         <div class="pin"><span>Maple Fade Studio</span><i></i></div>
@@ -277,8 +277,8 @@ footer a{color:#fff}
 
 <footer>
   <div class="wrap">
-    <div><a class="logo" href="#top">Maple Fade Studio</a>112 Rutherford Row, Unit 4, Maple, ON<br>905-555-0168 &middot; chair@example.com</div>
-    <div>Fictional business created for a website demo.<br>Website design by <a href="https://sites.amak.ca" target="_top">amak.ca</a></div>
+    <div><a class="logo" href="#top">Maple Fade Studio</a>112 Example Row, Unit 4, Maple, ON<br>905-555-0168 &middot; chair@example.com</div>
+    <div>Fictional business created for a website demo.<br>Website design by </div>
   </div>
 </footer>
 
@@ -335,12 +335,24 @@ footer a{color:#fff}
   [].forEach.call(document.querySelectorAll('[data-back]'),function(b){b.onclick=function(){show(+b.dataset.back)}});
   $('n3').onclick=function(){
     var n=$('nm').value.trim();
-    $('doneMsg').textContent=(n?n+', your ':'Your ')+sel.svc[0].toLowerCase()+' is set for '+sel.day+' at '+sel.time+'. See you at 112 Rutherford Row.';
+    $('doneMsg').textContent=(n?n+', your ':'Your ')+sel.svc[0].toLowerCase()+' is set for '+sel.day+' at '+sel.time+'. See you at 112 Example Row.';
     show(4);
   };
   $('again').onclick=function(){sel={svc:null,day:null,time:null};$('nm').value='';$('n1').disabled=true;$('n2').disabled=true;pressed($('svcOpts'),null);pressed($('days'),null);$('slots').innerHTML='<p style="grid-column:1/-1;color:#5c6180">Pick a day first.</p>';show(1)};
   show(1);
 })();
 </script>
+
+<style id="amak-back-css">
+.amak-back{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;background:#191919;color:#fbf5de;border:1px solid rgba(251,245,222,.35);font:600 14px/1.2 "Inter Tight","Helvetica Neue",Arial,sans-serif;text-decoration:none;box-shadow:0 14px 34px -10px rgba(0,0,0,.55);transition:transform .2s,background .2s}
+.amak-back:hover{transform:translateY(-2px);background:#262624}
+.amak-back .arw{display:grid;place-items:center;width:30px;height:30px;background:#fbf5de;color:#191919;font-size:17px}
+.amak-back small{display:block;font-weight:500;font-size:11px;opacity:.65;text-transform:none;letter-spacing:0}
+.amak-back b{text-transform:uppercase;letter-spacing:.02em;font-weight:600}
+html.in-frame .amak-back{display:none}
+@media (max-width:720px){.amak-back{bottom:84px;left:12px;padding:8px 12px 8px 8px}.amak-back .arw{width:26px;height:26px}}
+</style>
+<a class="amak-back" href="/#work" aria-label="Back to all demos on amak sites"><span class="arw" aria-hidden="true">&larr;</span><span><b>Back to all demos</b><small>Demo site &middot; made-up business</small></span></a>
+<script>if(window.top!==window.self)document.documentElement.classList.add('in-frame');</script>
 </body>
 </html>
