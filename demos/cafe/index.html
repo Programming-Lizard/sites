@@ -143,7 +143,7 @@ footer p.fine{margin-top:1.6rem;font-size:.82rem;opacity:.8}
 </style>
 </head>
 <body>
-<a class="ribbon" href="https://sites.amak.ca" target="_top">Demo site by amak.ca — sites.amak.ca</a>
+
 
 <header class="site"><div class="wrap">
   <a class="logo" href="#top" aria-label="Kleinburg Crumb Bakehouse home">
@@ -271,7 +271,7 @@ footer p.fine{margin-top:1.6rem;font-size:.82rem;opacity:.8}
 <section class="sec visit" id="visit"><div class="wrap cols">
   <div>
     <h2 style="font-size:clamp(2rem,4.4vw,3.2rem)">Come by for a warm one</h2>
-    <p class="addr"><strong>21 Mill Lane, Kleinburg, Vaughan, ON</strong><br>Phone <a href="tel:+19055550177">905-555-0177</a> &middot; <a href="mailto:hello@example.com">hello@example.com</a></p>
+    <p class="addr"><strong>21 Example Lane, Kleinburg, Vaughan, ON</strong><br>Phone <a href="tel:+19055550177">905-555-0177</a> &middot; <a href="mailto:hello@example.com">hello@example.com</a></p>
     <table aria-label="Opening hours">
       <tr><th scope="row">Monday</th><td>Closed</td></tr>
       <tr><th scope="row">Tuesday to Friday</th><td>7 am – 5 pm</td></tr>
@@ -280,14 +280,14 @@ footer p.fine{margin-top:1.6rem;font-size:.82rem;opacity:.8}
     </table>
     <p style="margin-top:1rem;font-size:.95rem">Free parking behind the building.</p>
   </div>
-  <div class="map" role="img" aria-label="Simple illustrated map showing the bakehouse on Mill Lane">
+  <div class="map" role="img" aria-label="Simple illustrated map showing the bakehouse on Example Lane">
     <svg viewBox="0 0 480 360">
       <rect width="480" height="360" fill="#fbefc0"/>
       <rect x="0" y="0" width="150" height="120" fill="#a9c3a0"/><rect x="330" y="230" width="150" height="130" fill="#a9c3a0"/>
       <path d="M0 200h480" stroke="#fffaf0" stroke-width="30"/><path d="M240 0v360" stroke="#fffaf0" stroke-width="22"/><path d="M0 200C100 160 160 120 330 130l150-10" stroke="#9fd0e6" stroke-width="14" fill="none" opacity=".0"/>
       <g fill="#e7cf8a" stroke="#2b2a5c" stroke-width="2"><rect x="270" y="40" width="70" height="60" rx="6"/><rect x="360" y="40" width="80" height="60" rx="6"/><rect x="40" y="240" width="80" height="70" rx="6"/><rect x="140" y="240" width="70" height="70" rx="6"/></g>
       <g transform="translate(300 150)"><path d="M0 50C-20 20-24 4-24-12a24 24 0 0 1 48 0C24 4 20 20 0 50Z" fill="#c8324f" stroke="#2b2a5c" stroke-width="3"/><circle cx="0" cy="-12" r="9" fill="#fffaf0"/></g>
-      <text x="262" y="228" font-family="Figtree" font-weight="700" font-size="16" fill="#2b2a5c">Mill Lane</text>
+      <text x="262" y="228" font-family="Figtree" font-weight="700" font-size="16" fill="#2b2a5c">Example Lane</text>
       <text x="340" y="215" font-family="Young Serif" font-size="16" fill="#2b2a5c">Crumb</text>
     </svg>
   </div>
@@ -297,7 +297,7 @@ footer p.fine{margin-top:1.6rem;font-size:.82rem;opacity:.8}
 <footer><div class="wrap">
   <div class="row">
     <div><h3>Kleinburg Crumb Bakehouse</h3><p>Bread, pastry and cakes baked daily in Kleinburg, Vaughan.</p></div>
-    <div><p>21 Mill Lane, Kleinburg, ON<br>905-555-0177<br>hello@example.com</p></div>
+    <div><p>21 Example Lane, Kleinburg, ON<br>905-555-0177<br>hello@example.com</p></div>
   </div>
   <p class="fine">&copy; 2026 Kleinburg Crumb Bakehouse. Fictional business created as a website demo.</p>
 </div></footer>
@@ -308,5 +308,17 @@ document.getElementById('orderForm').addEventListener('submit',function(e){
   var m=document.getElementById('demoMsg');m.classList.add('on');m.scrollIntoView({block:'nearest',behavior:'smooth'});
 });
 </script>
+
+<style id="amak-back-css">
+.amak-back{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;background:#191919;color:#fbf5de;border:1px solid rgba(251,245,222,.35);font:600 14px/1.2 "Inter Tight","Helvetica Neue",Arial,sans-serif;text-decoration:none;box-shadow:0 14px 34px -10px rgba(0,0,0,.55);transition:transform .2s,background .2s}
+.amak-back:hover{transform:translateY(-2px);background:#262624}
+.amak-back .arw{display:grid;place-items:center;width:30px;height:30px;background:#fbf5de;color:#191919;font-size:17px}
+.amak-back small{display:block;font-weight:500;font-size:11px;opacity:.65;text-transform:none;letter-spacing:0}
+.amak-back b{text-transform:uppercase;letter-spacing:.02em;font-weight:600}
+html.in-frame .amak-back{display:none}
+@media (max-width:720px){.amak-back{bottom:84px;left:12px;padding:8px 12px 8px 8px}.amak-back .arw{width:26px;height:26px}}
+</style>
+<a class="amak-back" href="/#work" aria-label="Back to all demos on amak sites"><span class="arw" aria-hidden="true">&larr;</span><span><b>Back to all demos</b><small>Demo site &middot; made-up business</small></span></a>
+<script>if(window.top!==window.self)document.documentElement.classList.add('in-frame');</script>
 </body>
 </html>
